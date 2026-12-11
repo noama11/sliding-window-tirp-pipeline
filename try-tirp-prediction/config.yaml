@@ -1,0 +1,90 @@
+# ===========================================================================
+# Stroke prediction with STRICT TEMPORAL SEPARATION between pattern discovery
+# and prediction. This is NOT vdi_stroke_v2's design: v2 pools every discovery
+# window and splits only by patient over the same calendar era.
+# ===========================================================================
+
+# --- The cutoff (the whole point of this package) --------------------------
+#   discovery window  <=> outcome year (KE) <  cutoff
+#   prediction window <=> obs start    (KS) >= cutoff
+#   anything in between STRADDLES and is used by neither.
+# Raise the cutoff for more discovery data and fewer prediction windows;
+# lower it for the reverse. Run `python convert_and_match.py --dry-run` to see
+# the split before committing to it.
+cutoff: 2015
+
+# Loosen the prediction rule to `outcome year >= cutoff`, which recovers the
+# straddling windows. No LABEL leaks either way (discovery only saw outcome
+# years < cutoff) but observation spans would then overlap the discovery
+# period. Sensitivity check only - keep false for the headline result.
+relaxed_prediction_start: false
+
+# --- Window plan: must match the pipeline2 run that produced results/ -------
+# Mirrors sliding-window-tirp-pipeline/pipeline2_py39_selfcontained/config.json.
+# NOTE: KE is EXCLUSIVE. Window "2018-2020" observes 2018-2019 and its
+# outcome year is 2020. See common.py for the mapping to obs_start/obs_end.
+window:
+  K: 2                       # observation length (years)
+  Y: 1                       # outcome length (years)
+  STEP: 1
+  START_YEAR: 2010
+  # 2026-08-15: tightened from '2024-10-08' after the room showed the reporting
+  # cliff in the stroke counts: 2019 4,379 | 2020 2,811 | 2021 2,272 |
+  # 2022 1,908 | 2023 6. 2023 is reporting lag, not a real drop, so labelling on
+  # it would train on false negatives. '2023-01-01' makes 2022 the last complete
+  # outcome year and marks 2021-2023 CENSORED (reported, not silently dropped),
+  # leaving 6 prediction windows.
+  END_DATE: '2023-01-01'     # -> last COMPLETE outcome year is 2022
+
+target_event: Ischemic_Stroke   # ConceptName of the label in raw_patient_data.csv
+target_label: Stroke
+
+# Layout of the pipeline2 results tree (results/<KS>-<KE>_<PREFIX><LEG>_patterns/).
+results_prefix: ''              # 'MORTALITY_' for the mortality label
+karmalego:
+  domain_name: AF_KL_Stroke
+
+# --- Stage 1: significance testing on the DISCOVERY windows only -----------
+discovery:
+  alpha: 0.05                # raw two-proportion Z-test level
+  fdr_alpha: 0.05            # Benjamini-Hochberg level (v2 has NO correction)
+  use_fdr: true              # select on fdr_significant; false = raw alpha (v2 behaviour)
+  min_weight: 0.001          # min relative weight (0.1%) in at least one group
+  top_n: 50
+  rank_column: abs_diff
+  pos_label: stroke
+  neg_label: no_stroke
+
+# --- Stage 2: matching the frozen set to the ALL-patients matrices ---------
+matching:
+  intersect_filter: true     # keep only patterns present in EVERY prediction
+                             # window's ALL matrix, THEN take top_n. Uses no
+                             # labels - feature availability only - so it does
+                             # not break the temporal separation.
+  min_matched: 10            # hard gate: fewer than this -> exit non-zero
+
+# --- Stage 3: prediction ---------------------------------------------------
+features:
+  use_patterns: true
+  n_patterns: 50
+  rate_normalize: true       # P3: count / (events in window + K_smooth)
+
+split:
+  test_size: 0.20
+  random_state: 42           # patients, never rows; all of a patient's window
+                             # rows stay on the same side
+
+prediction:
+  n_folds: 5
+
+xgb_params:
+  n_estimators: 100
+  max_depth: 4
+  learning_rate: 0.05
+  min_child_weight: 20
+  gamma: 0.5
+  subsample: 0.8
+  colsample_bytree: 0.5
+  reg_alpha: 1.0
+  reg_lambda: 5.0
+  early_stopping_rounds: 20

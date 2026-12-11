@@ -1,0 +1,81 @@
+INSTRUCTIONS - follow them exactly, one line at a time. Do not skip anything.
+
+======================================================================
+RULES
+======================================================================
+- "Type" means: copy the line exactly as written, paste it into the
+  black CMD window, press Enter.
+- A command is FINISHED when you see the folder path again at the
+  start of the line, with a blinking cursor after ">".
+- Never type the next command while the previous one is still running.
+- If you see "Error", "Traceback", or "not recognized": STOP. Do not
+  continue. Take a photo of the screen and send it to Noam.
+
+======================================================================
+STEP 1 - BIG MINING RUN (takes many hours - start it in the evening)
+======================================================================
+1. Press the Windows key, type  cmd  , press Enter.
+   A black window opens.
+2. Type:
+   pushd "\\10.100.117.220\Projects$\R10-Headquarters\R10-AF\Noam\prediction_model\pipline3\exp_single_window_strict_k7y3\scripts"
+3. Type:
+   python run_subset_mining.py --data-dir .\data --k 7 --y 3 --start-year 2013 --cohort all --keep-abstractions > ..\mining_all.log 2>&1
+4. The window will look frozen and empty. THIS IS NORMAL.
+   DO NOT CLOSE IT. Leave the computer on.
+
+To check progress (optional):
+5. Open a SECOND cmd window (same as 1.).
+6. Type the pushd line from 2.
+7. Type:
+   powershell -Command "Get-Content ..\mining_all.log -Tail 20 -Wait"
+8. You will see the last lines of the log, updating by themselves.
+   To close only this viewer: press Ctrl+C. (The mining keeps running.)
+
+Step 1 is DONE when the log shows the words  ALL DONE
+9. Send Noam a photo of the last 20 lines of the log.
+10. WAIT for Noam to say OK before Step 2.
+
+======================================================================
+STEP 2 + STEP 3 - PATIENT LISTS AND 6 SMALL MINING RUNS
+(do both in the SAME cmd window, do not close it in between)
+======================================================================
+1. Open a cmd window.
+2. Type:
+   pushd "\\10.100.117.220\Projects$\R10-Headquarters\R10-AF\Noam\prediction_model\pipline3\exp_single_window_strict_k7y3\scripts"
+3. Type:
+   python run_single_window_strict.py --write-splits --data-dir ..\..\..\data_full --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature
+4. When it finishes, take a photo of the screen and send it to Noam.
+5. In the SAME window, type:
+   copy ..\mining\splits_2013-2020_y3\mining_commands.txt run_yesno.bat
+   It must say "1 file(s) copied."
+6. In the SAME window, type:
+   call run_yesno.bat > ..\mining_yesno.log 2>&1
+7. The window will look frozen again. NORMAL. DO NOT CLOSE IT.
+   This also takes hours.
+
+To check progress (optional): open a second cmd window, type the pushd
+line, then type:
+   powershell -Command "Get-Content ..\mining_yesno.log -Tail 20 -Wait"
+
+8. It is finished when the path with ">" comes back in the first window.
+9. Send Noam a photo of the last 20 lines of mining_yesno.log.
+10. WAIT for Noam to say OK before Step 4.
+
+======================================================================
+STEP 4 - THE MODEL
+======================================================================
+1. Open a cmd window.
+2. Type:
+   pushd "\\10.100.117.220\Projects$\R10-Headquarters\R10-AF\Noam\prediction_model\pipline3\exp_single_window_strict_k7y3\scripts"
+3. Type, and wait until it finishes:
+   python run_single_window_strict.py --data-dir ..\..\..\data_full --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature
+4. Type, and wait until it finishes:
+   python run_single_window_strict.py --data-dir ..\..\..\data_full --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature --no-patterns
+5. Type, and wait until it finishes:
+   python ..\..\try-tirp-prediction\compare_runs.py --runs ..\output\strict_k7y3_static ..\output\strict_k7y3
+6. Take a photo of the screen and send it to Noam.
+7. Type:
+   notepad ..\output\strict_k7y3\RESULTS.txt
+8. Send Noam the text in that file (or a photo).
+
+DONE.

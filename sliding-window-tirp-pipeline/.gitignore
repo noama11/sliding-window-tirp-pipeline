@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+
+# Patient data and derived references stay local -- this branch is published.
+py_pipeline/data/raw_events.csv
+py_pipeline/reference_*.csv
+py_pipeline/candidate_*.csv
+py_pipeline/workspace/
+py_pipeline/results/
+
+# Generated output -- regenerate with the tool next to it, never commit.
+room_scale_validation/smoketest/
+try-paste-py_pipeline/out/

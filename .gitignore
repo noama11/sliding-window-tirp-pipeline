@@ -1,13 +1,28 @@
+# Python bytecode
 __pycache__/
 *.pyc
 
-# Patient data and derived references stay local -- this branch is published.
-py_pipeline/data/raw_events.csv
-py_pipeline/reference_*.csv
-py_pipeline/candidate_*.csv
-py_pipeline/workspace/
-py_pipeline/results/
+# Local Claude Code settings (machine paths)
+.claude/settings.local.json
+**/.claude/settings.local.json
 
-# Generated output -- regenerate with the tool next to it, never commit.
-room_scale_validation/smoketest/
-try-paste-py_pipeline/out/
+# Private / disposable
+personal.md
+STATUS.md.bak
+
+# Superseded folders (722 MB) -- only the README explaining them is kept
+archive/*
+!archive/README.md
+
+# Generated transfer bundle -- rebuild with _drop/make_drop_pred.py
+try-tirp-prediction/_drop/out/
+
+# Room-only data and results -- data never leaves the room; guard anyway
+try-tirp-prediction/data/
+try-tirp-prediction/input/
+try-tirp-prediction/output/
+try-tirp-prediction/try-single-window/output/
+exp_single_window_strict_k7y3/mining/
+exp_single_window_strict_k7y3/output/
+stroke_static_baseline/data/*
+!stroke_static_baseline/data/PUT_DATA_HERE.txt

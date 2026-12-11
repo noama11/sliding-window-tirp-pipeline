@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Read(//c/Users/noama1/Desktop/karma/config files/**)",
-      "Read(//c/Users/noama1/Desktop/karma/KarmaLego/KarmaLegoConsoleApp/bin/Release/net8.0/**)",
-      "Bash(grep -n \"^#\\\\{1,2\\\\} \" py_pipeline/HANDBOOK.md)"
-    ]
-  }
-}

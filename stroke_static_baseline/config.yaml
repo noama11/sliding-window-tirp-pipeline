@@ -1,0 +1,41 @@
+# ===========================================================================
+# Config for the STATIC-ONLY stroke prediction baseline (no TIRP patterns).
+# The only thing you normally need to edit is `windows:` — see README.txt.
+# ===========================================================================
+
+target_event: Ischemic_Stroke   # ConceptName in raw_patient_data.csv used as the label
+target_label: Stroke            # display name in plots / RESULTS.txt
+check_alive: false              # true only for mortality (drops pre-window deaths)
+
+Y: 1                            # prediction horizon in years (obs_end + 1)
+
+# --- Prediction windows ----------------------------------------------------
+# Each window observes obs_start..obs_end and predicts the FOLLOWING year.
+# CRITICAL: only list windows whose prediction year has COMPLETE outcome data.
+# A prediction year that is the last (partial) year in your data has no real
+# positives and will only dilute the model.
+#   Run `python run_static_baseline.py --check` to see which windows are valid.
+windows:
+  - {obs_start: 2018, obs_end: 2020}   # predicts 2021
+  - {obs_start: 2019, obs_end: 2021}   # predicts 2022
+
+# --- Evaluation ------------------------------------------------------------
+split:
+  test_size: 0.20               # fraction of PATIENTS held out (train/test are disjoint)
+  random_state: 42
+
+prediction:
+  n_folds: 5
+
+# --- Tuned XGBoost ---------------------------------------------------------
+xgb_params:
+  n_estimators: 100
+  max_depth: 4
+  learning_rate: 0.05
+  min_child_weight: 20
+  gamma: 0.5
+  subsample: 0.8
+  colsample_bytree: 0.5
+  reg_alpha: 1.0
+  reg_lambda: 5.0
+  early_stopping_rounds: 20

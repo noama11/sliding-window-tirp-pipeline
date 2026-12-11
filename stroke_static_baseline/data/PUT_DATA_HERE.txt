@@ -1,0 +1,30 @@
+PUT TWO CSV FILES IN THIS FOLDER
+================================
+
+(1) raw_patient_data.csv
+    Columns: PatientID, ConceptName, StartTime, EndTime, Value
+    One row per clinical event.
+
+    ConceptName values this model uses:
+      Birth_Year                 -> Age          (REQUIRED)
+      sex                        -> Sex          (REQUIRED)
+      Ischemic_Stroke            -> the LABEL    (REQUIRED)
+
+      Diabetes_Mellitus, Ischemic_Heart_Disease, Congestive_Heart_Failure,
+      Cancer_diagnosis_not_close, Hypertension, Cirrhosis, Demented_Patient,
+      Hemodyalisis, Peptic_Ulcer, PVD, TIA, Vascular_Disease
+                                 -> the 12 comorbidity features + CCI
+
+      Date_Ptira                 -> only needed if check_alive: true
+
+    Any comorbidity that is absent just becomes an all-zero feature — the run
+    still works. Missing Birth_Year / sex / Ischemic_Stroke is a real problem.
+
+(2) df_Noac_QA.csv
+    Columns: PatientID, ConceptName, StartTime, EndTime, Value
+    Value = numeric NOAC quality score. Used for NOAC_Quality_Score and
+    NOAC_On_Treatment.
+
+NO pattern / TIRP / KarmaLego files are needed anywhere in this package.
+
+Once both files are here, run:   python run_static_baseline.py --check

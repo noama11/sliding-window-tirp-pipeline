@@ -23,6 +23,8 @@ WHAT IT CHANGES, AND NOTHING ELSE
   * writes subset_manifest.json next to results.csv, so the driver can prove
     which patients were mined
 Mediator, KarmaLego, MVS, max level, NEGATIVE_RATIO, seed: all unchanged.
+Both engines run in patient batches on disk (lowmem_mining.py): same results,
+far less RAM. After a crash/reboot repeat the same command with --resume.
 
 USAGE (from this folder; --data-dir is relative to the PIPELINE folder, as before)
   python run_subset_mining.py --data-dir .\\data --k 7 --y 3 --start-year 2013 --list-windows
@@ -55,6 +57,7 @@ if _PKG not in sys.path:
     sys.path.insert(0, _PKG)
 
 import run_pipeline as RP              # noqa: E402
+import lowmem_mining as LM             # noqa: E402
 
 
 def id_digest(ids):
@@ -138,14 +141,20 @@ def prepare_window_data_lowmem(S, legs):
 
 
 def main():
-    RP.prepare_window_data = prepare_window_data_lowmem
     ap = argparse.ArgumentParser(add_help=False)
     ap.add_argument('--k', type=int, required=True, help='observation YEARS')
     ap.add_argument('--y', type=int, required=True, help='outcome YEARS')
     ap.add_argument('--start-year', type=int, required=True)
     ap.add_argument('--patients', help='one patient id per line')
     ap.add_argument('--tag', help='results-folder tag, e.g. fold1 or dev')
+    ap.add_argument('--resume', action='store_true',
+                    help='reuse the prepared data and finished Mediator batches')
+    ap.add_argument('--workers', type=int, default=4)
+    ap.add_argument('--batch', type=int, default=1000, help='patients per batch')
     args, rest = ap.parse_known_args()
+    LM.OPT.update(workers=max(1, args.workers), batch=max(1, args.batch),
+                  resume=args.resume)
+    LM.install(prepare_window_data_lowmem)
 
     if ('--window' in rest) or any(a.startswith('--window=') for a in rest):
         RP.die('do not pass --window: this script mines exactly the one '

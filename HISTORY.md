@@ -316,6 +316,17 @@ NOAC    patients with NO record at all: 2,327 of 5,000 (46.5%) -> all coded On_T
 
 ## D. Session history
 
+**2026-12-12 — ALL mining made to fit in 32 GB (`lowmem_mining.py`).** The 2nd
+K=7 ALL run died silently in the Mediator; the engine loads all 120.9M rows
+(~372 bytes each on synthetic rows = ~45 GB). KarmaLego also kept every patient's
+instances in RAM, so both now work in batches of 1,000 patients on disk. Support is
+counted per batch, summed, and thresholded once over all patients. Checked old vs
+new on the sample cloned to 150 patients: `results.csv` byte-identical in ALL, YES
+and NO legs (patterns up to level 5), for batch sizes 8 to 1000 and 1 to 4 workers, after
+a killed run + `--resume`, and with n_filt != n_all. `abstractions.csv` has the same
+rows in a different patient order. 2,000 patients at room density: 0.57 GB peak per
+process, ~3 min per Mediator batch.
+
 **2026-12-11 — one repo for the whole research room.** The git root moved up
 from `sliding-window-tirp-pipeline/` to `research room/` (`.git` moved, no file
 moved on disk, the pipeline's history kept as renames). `try-tirp-prediction/`,

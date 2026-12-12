@@ -3,7 +3,7 @@
 **Read this first.** Living state file for the whole effort. Update it at the end
 of any session that changes state — see [Update protocol](#update-protocol).
 
-Last updated: **2026-11-21**
+Last updated: **2026-12-12**
 Phase: **TWO DESIGNS.** (1) The cutoff design: static-only **0.7483**,
 +patterns **0.7547**, CHA2DS2-VASc **0.7010** — the static model carries 88% of
 the lift, the 50 TIRPs add **+0.0064** (§5h run C, §5i run A).
@@ -25,8 +25,10 @@ Details: `exp_single_window_strict_k7y3/README.md`.
 - [x] Check the checksums — CRLF: `95b4493c49b7` / `f08fcf627d5a` / `733ba7b8998b` *(done)*
 - [x] 1st ALL mining attempt (2026-12-05): **MemoryError** in `prepare_window_data` (dedup set of 14 GB rows, 84,571 patients)
 - [x] Re-paste fixed `run_subset_mining.py` (md5 dedup, host-verified byte-identical output) — CRLF `A5200C02E000`, 260 lines. *(done 2026-12-05; room hash `7A5439566D9D` = blank line 174 moved to the end, code identical)*
-- [ ] **1. ALL mining** (slow, overnight) — *2nd run started 2026-12-05 15:26; data prep OK at 17:01 (120,857,625 rows, 0 dups, 5287s), Mediator running* — use `.\data`, NOT `..\..\data`:
-      `python run_subset_mining.py --data-dir .\data --k 7 --y 3 --start-year 2013 --cohort all --keep-abstractions`
+- [x] 2nd ALL mining attempt (2026-12-05 15:26): data prep OK (120,857,625 rows, 0 dups, 5287s), then **died in the Mediator**. Found 2026-12-12: no python process, PC rebooted 2026-12-11, no `abstractions.csv`, no error in the log. Needs ~45 GB (estimate), room PC has 32 GB. **Keep `workspace\run_data\ALL`** — `--resume` reuses it.
+- [ ] Paste 2 files into `scripts\`: `run_subset_mining.py` (269 lines, CRLF `490E5A0F4286`) and NEW `lowmem_mining.py` (411 lines, CRLF `64DA8D9039CD`)
+- [ ] **1. ALL mining** (slow, overnight) — use `.\data`, NOT `..\..\data`; after a reboot repeat the same command with a new log name:
+      `python run_subset_mining.py --data-dir .\data --k 7 --y 3 --start-year 2013 --cohort all --keep-abstractions --resume > ..\mining_all_2.log 2>&1`
 - [ ] Send Claude the last lines of the ALL mining output
 - [ ] **2. Write the patient lists:**
       `python run_single_window_strict.py --write-splits --data-dir ..\..\..\data_full --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature`
@@ -40,7 +42,8 @@ Details: `exp_single_window_strict_k7y3/README.md`.
       `python ..\..\try-tirp-prediction\compare_runs.py --runs ..\output\strict_k7y3_static ..\output\strict_k7y3`
 - [ ] Send Claude `..\output\strict_k7y3\RESULTS.txt` and the compare output
 
-**Room state, 2026-11-21:** the 3 strict files are pasted in
+**Room state, 2026-12-12:** ALL mining died (see TODO); the batched version is
+host-verified and waits to be pasted. Before that, the 3 strict files were pasted in
 `...\exp_single_window_strict_k7y3\scripts\`, checksums verified. **NEXT: the ALL
 mining** (`--data-dir .\data` — NOT `..\..\data`, §5j). Then `--write-splits` →
 6 YES/NO mining runs → model + `--no-patterns` → `compare_runs.py`.

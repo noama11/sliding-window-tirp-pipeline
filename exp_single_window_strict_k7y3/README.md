@@ -20,7 +20,7 @@ Z:\R10-Headquarters\R10-AF\Noam\prediction_model\
     pipline3\                          mining code + data\raw_events.csv (exists)
         try-tirp-prediction\           shared prediction code (exists)
         exp_single_window_strict_k7y3\ THIS FOLDER (new)
-            scripts\                   the 3 files below
+            scripts\                   the 4 files below
             mining\                    created by step 1: mining output + patient lists
             output\                    created by step 4: model results
 ```
@@ -35,8 +35,19 @@ Output goes to `..\mining` and `..\output` automatically.
 
 **1. ALL mining** (slow, overnight):
 ```
-python run_subset_mining.py --data-dir .\data --k 7 --y 3 --start-year 2013 --cohort all --keep-abstractions
+python run_subset_mining.py --data-dir .\data --k 7 --y 3 --start-year 2013 --cohort all --keep-abstractions --resume > ..\mining_all_2.log 2>&1
 ```
+**After a crash or reboot: run the same command again** (new log name). `--resume`
+reuses the prepared data in `pipline3\workspace\run_data\ALL` and every finished
+Mediator batch, so do not delete that folder. KarmaLego restarts from its beginning.
+Without `--resume` everything starts over.
+
+Both engines work in batches of 1,000 patients on disk (`lowmem_mining.py`); the
+original kept the whole cohort in RAM (~45 GB, the room PC has 32). The 20% support
+threshold is applied to the count over ALL patients, never inside a batch, so the
+results are the same. Options: `--workers 4` (processes), `--batch 1000`.
+Disconnect from the VDI while it runs; logging off ends the run.
+
 **Use `.\data` exactly, NOT `..\..\data`.** The mining script reads `--data-dir`
 relative to the MINING CODE folder (`pipline3\`), not to `scripts\`, so `.\data` =
 `pipline3\data`. (2026-11-21: `..\..\data` failed with "no raw_events.csv in
@@ -77,6 +88,7 @@ Copy this folder to a new name (e.g. `exp_single_window_strict_k5y1`), delete it
 | File | Goes to the room? |
 | --- | --- |
 | `scripts\run_subset_mining.py` | yes |
+| `scripts\lowmem_mining.py` | yes - needed by `run_subset_mining.py` |
 | `scripts\run_single_window_strict.py` | yes |
 | `scripts\config_single.yaml` | yes |
 | `scripts\fake_subset_mining.py` | **no** — host test only |

@@ -19,17 +19,21 @@ STEP 1 - BIG MINING RUN (takes many hours - start it in the evening)
 2. Type:
    pushd "\\10.100.117.220\Projects$\R10-Headquarters\R10-AF\Noam\prediction_model\pipline3\exp_single_window_strict_k7y3\scripts"
 3. Type:
-   python run_subset_mining.py --data-dir .\data --k 7 --y 3 --start-year 2013 --cohort all --keep-abstractions > ..\mining_all.log 2>&1
+   python run_subset_mining.py --data-dir .\data --k 7 --y 3 --start-year 2013 --cohort all --keep-abstractions --resume > ..\mining_all_2.log 2>&1
 4. The window will look frozen and empty. THIS IS NORMAL.
    DO NOT CLOSE IT. Leave the computer on.
+   You may DISCONNECT from the remote computer. Do NOT log off / sign out.
+   If the computer restarted: do 1-3 again, but write mining_all_3.log
+   instead of mining_all_2.log. It continues from where it stopped.
+   NEVER delete the folder  workspace\run_data\ALL
 
 To check progress (optional):
 5. Open a SECOND cmd window (same as 1.).
 6. Type the pushd line from 2.
 7. Type:
-   powershell -Command "Get-Content ..\mining_all.log -Tail 20 -Wait"
-8. You will see the last lines of the log, updating by themselves.
-   To close only this viewer: press Ctrl+C. (The mining keeps running.)
+   type ..\mining_all_2.log
+8. You will see the log so far, with the estimated minutes left.
+   Type the same line again to see newer lines.
 
 Step 1 is DONE when the log shows the words  ALL DONE
 9. Send Noam a photo of the last 20 lines of the log.

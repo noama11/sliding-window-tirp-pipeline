@@ -24,7 +24,7 @@ import time
 from collections import Counter
 
 import run_pipeline as RP
-from pyengine import karmalego as KL
+KL = RP.karmalego
 
 OPT = {'workers': 4, 'batch': 1000, 'resume': False}
 HEADER = ["PatientID", "ConceptName", "StartTime", "EndTime", "Value"]

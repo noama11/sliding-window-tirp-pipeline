@@ -153,8 +153,9 @@ Room steps: its `README.md`.
 | Path | What it is |
 | --- | --- |
 | `README.md` | Layout, the 4 room steps, safety checks. |
-| `HELPER_STEPS.txt` | Click-by-click room steps 1–4 for a helper in CMD (pushd UNC path, logs to `..\mining_all.log` / `..\mining_yesno.log`). |
+| `HELPER_STEPS.txt` | Click-by-click room steps 1–4 for a helper in CMD (pushd UNC path, logs to `..\mining_all_2.log` / `..\mining_yesno.log`). |
 | `scripts/run_subset_mining.py` | Wraps `run_pipeline.py` unchanged. Window from `--k --y --start-year` (no `config.json` edit); `--patients --tag` mines YES/NO on listed patients only and writes `subset_manifest.json`. Its `--data-dir` is relative to `pipline3\` — always `.\data`. |
+| `scripts/lowmem_mining.py` | Used by `run_subset_mining.py`: runs the Mediator and KarmaLego in patient batches on disk (low RAM, `--resume` after a reboot), same results as the original engines. |
 | `scripts/run_single_window_strict.py` | Copy of `try-single-window/run_single_window.py` plus `--write-splits` (patient lists + `mining_commands.txt`) and a LEAK GUARD on each fold's manifest. |
 | `scripts/config_single.yaml` | Unchanged copy of the `try-single-window/` config. |
 | `scripts/fake_subset_mining.py` | **Host only.** Fakes the 6 per-fold mining runs on the synthetic fixture. |

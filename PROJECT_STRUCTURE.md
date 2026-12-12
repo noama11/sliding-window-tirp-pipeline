@@ -42,6 +42,8 @@ room-only `data/`, `input/`, `output/`, `mining/` folder. Data never enters git.
 | `STATUS.md` | **Read first.** Current phase, the next command to run, every measured number, open caveats. |
 | `HISTORY.md` | The trail behind `STATUS.md` — superseded result sections and one dated paragraph per session. |
 | `PROJECT_STRUCTURE.md` | This file. |
+| `CLAUDE.md` | Short instructions Claude Code loads automatically in every session. |
+| `REMOTE_DESKTOP.md` | How Claude controls the research room by screen: screenshot loop, folder map, navigation, safety rules. |
 | `RESEARCH_ROOM.md` | The original deployment options write-up; **partly superseded**, carries a banner pointing at `STATUS.md`. |
 | `input_all-descirption.md` | The user's own provenance log of the data exports. |
 | `personal.md` | The user's private notes; not part of the pipeline. |

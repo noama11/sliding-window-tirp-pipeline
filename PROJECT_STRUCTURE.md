@@ -153,6 +153,7 @@ Room steps: its `README.md`.
 | Path | What it is |
 | --- | --- |
 | `README.md` | Layout, the 4 room steps, safety checks. |
+| `GUIDE.md` | **Start here.** Where we are now, and for each of the 5 steps: command, log command, what the log shows, output. |
 | `HELPER_STEPS.txt` | Click-by-click room steps 1–4 for a helper in CMD (pushd UNC path, logs to `..\mining_all_2.log` / `..\mining_yesno.log`). |
 | `scripts/run_subset_mining.py` | Wraps `run_pipeline.py` unchanged. Window from `--k --y --start-year` (no `config.json` edit); `--patients --tag` mines YES/NO on listed patients only and writes `subset_manifest.json`. Its `--data-dir` is relative to `pipline3\` — always `.\data`. |
 | `scripts/lowmem_mining.py` | Used by `run_subset_mining.py`: runs the Mediator and KarmaLego in patient batches on disk (low RAM, `--resume` after a reboot), same results as the original engines. |

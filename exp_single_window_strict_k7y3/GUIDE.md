@@ -1,0 +1,159 @@
+# GUIDE - where we are, and what to run
+
+## >>> WE ARE HERE: STEP 1 (updated 2026-12-12) <<<
+
+| Step | What | Status |
+|---|---|---|
+| 1 | Mine patterns on ALL patients | **NOW** - files are in the room, run the command |
+| 2 | Write the patient lists | waiting for step 1 |
+| 3 | Mine YES / NO patterns, 6 runs | waiting for step 2 |
+| 4 | Train the model, with and without patterns | waiting for step 3 |
+| 5 | Compare: do the patterns help? | waiting for step 4 |
+
+**The experiment:** K = 7, Y = 3. Observe 2013-2019, predict a stroke in 2020-2022.
+
+**Before every step**, open CMD in the room and go to the folder:
+```cmd
+pushd "\\10.100.117.220\Projects$\R10-Headquarters\R10-AF\Noam\prediction_model\pipline3\exp_single_window_strict_k7y3\scripts"
+```
+
+**Rules**
+- One step at a time. Start the next one only when the previous one is done.
+- A frozen, empty window is normal. Look at the log from a second CMD window.
+- Disconnect from the VDI; do NOT log off.
+- `Error`, `ERROR` or `Traceback` in a log: stop and send it to Claude.
+
+---
+
+## STEP 1 - Mediator + KarmaLego on ALL patients
+
+**What:** find the patterns that appear in at least 20% of all 84,571 patients, 2013-2019. No stroke labels are used.
+
+**Command:**
+```cmd
+python run_subset_mining.py --data-dir .\data --k 7 --y 3 --start-year 2013 --cohort all --keep-abstractions --resume > ..\mining_all_2.log 2>&1
+```
+
+**See the log:**
+```cmd
+type ..\mining_all_2.log
+```
+
+**In the log, in this order:**
+1. `RESUME: reusing the prepared data`
+2. `cutting the cohort into 85 batches`
+3. `Mediator: 1/85 batches ... min left`, up to `85/85`
+4. `Level 2: ... patterns`, `Level 3: ...` (KarmaLego)
+5. `ALL DONE`
+
+**Output:** `..\mining\2013-2020_ALL_patterns\AF_KL_Stroke\genreic\results.csv`
+(one row per patient, one column per pattern)
+
+**If the computer restarted:** run the same command with `mining_all_3.log`. It continues. Never delete `pipline3\workspace\run_data\ALL`.
+
+**Done when:** the log says `ALL DONE`. Send Claude the log.
+
+---
+
+## STEP 2 - Write the patient lists
+
+**What:** split the patients into 70% development and 30% test, and the development part into 5 folds.
+
+**Command:**
+```cmd
+python run_single_window_strict.py --write-splits --data-dir ..\..\..\data_full --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature > ..\splits.log 2>&1
+```
+
+**See the log:**
+```cmd
+type ..\splits.log
+```
+
+**In the log:** 6 lines, one per list (5 folds + dev), each with its number of patients and strokes. Then `The 30% test set ... is in NO list and is never mined.`
+
+**Output:** `..\mining\splits_2013-2020_y3\` with 6 patient lists and `mining_commands.txt`.
+
+**Done when:** that folder has 7 files. Send Claude the log.
+
+---
+
+## STEP 3 - Mediator + KarmaLego on YES / NO patients, 6 runs
+
+**What:** for each of the 6 lists, mine patients with a stroke in 2020-2022 (YES) and patients who never had one (NO) separately.
+
+**Commands:**
+```cmd
+copy ..\mining\splits_2013-2020_y3\mining_commands.txt run_yesno.bat
+call run_yesno.bat > ..\mining_yesno.log 2>&1
+```
+
+**See the log:**
+```cmd
+type ..\mining_yesno.log
+```
+
+**In the log:** for each run, `YES restricted to the listed patients`, then the Mediator and KarmaLego lines for YES and for NO, then `ALL DONE`.
+
+**Output:** 12 new folders in `..\mining\`, 6 for YES and 6 for NO.
+
+**If the computer restarted:** do not run it all again. Send Claude the log first.
+
+**Done when:** `ALL DONE` appears 6 times. To count them:
+```cmd
+find /c "ALL DONE" ..\mining_yesno.log
+```
+
+---
+
+## STEP 4 - Train the model
+
+**What:** predict stroke twice, on the same patients: with patterns (4a) and without (4b).
+
+**4a, with patterns:**
+```cmd
+python run_single_window_strict.py --data-dir ..\..\..\data_full --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature > ..\model_patterns.log 2>&1
+```
+
+**4b, without patterns (after 4a finishes):**
+```cmd
+python run_single_window_strict.py --data-dir ..\..\..\data_full --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature --no-patterns > ..\model_static.log 2>&1
+```
+
+**See the logs:**
+```cmd
+type ..\model_patterns.log
+type ..\model_static.log
+```
+
+**In the log:** `fold 1` to `fold 5`, then the test result, then `Full results in ...`
+
+**Output:** `RESULTS.txt` in each folder:
+- `..\output\strict_k7y3\` (with patterns)
+- `..\output\strict_k7y3_static\` (without)
+
+**Done when:** both `RESULTS.txt` files exist. Send Claude both.
+
+---
+
+## STEP 5 - Compare: do the patterns help?
+
+**Before:** `compare_runs.py` must be in `pipline3\try-tirp-prediction\`. Our notes say it was not pasted yet. Check:
+```cmd
+dir ..\..\try-tirp-prediction\compare_runs.py
+```
+
+**Command:**
+```cmd
+python ..\..\try-tirp-prediction\compare_runs.py --runs ..\output\strict_k7y3_static ..\output\strict_k7y3 > ..\compare.log 2>&1
+```
+
+**See the log:**
+```cmd
+type ..\compare.log
+```
+
+**In the log:** the AUC of each model, the difference with its 95% CI, and a `VERDICT` line.
+- The CI does not include 0 and the difference is positive: the patterns help.
+- The CI includes 0: no proven improvement.
+
+**Done when:** you see `VERDICT`. Send Claude the log.

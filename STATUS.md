@@ -18,6 +18,7 @@ Everything lives in ONE folder: `exp_single_window_strict_k7y3/`
 ### TODO — single-window STRICT experiment (room)
 
 All commands run from `pipline3\exp_single_window_strict_k7y3\scripts\`.
+Step-by-step guide with current position: `exp_single_window_strict_k7y3/GUIDE.md`.
 Details: `exp_single_window_strict_k7y3/README.md`.
 
 - [x] Create the folder `pipline3\exp_single_window_strict_k7y3\scripts\` *(done 2026-11-21)*
@@ -26,7 +27,7 @@ Details: `exp_single_window_strict_k7y3/README.md`.
 - [x] 1st ALL mining attempt (2026-12-05): **MemoryError** in `prepare_window_data` (dedup set of 14 GB rows, 84,571 patients)
 - [x] Re-paste fixed `run_subset_mining.py` (md5 dedup, host-verified byte-identical output) — CRLF `A5200C02E000`, 260 lines. *(done 2026-12-05; room hash `7A5439566D9D` = blank line 174 moved to the end, code identical)*
 - [x] 2nd ALL mining attempt (2026-12-05 15:26): data prep OK (120,857,625 rows, 0 dups, 5287s), then **died in the Mediator**. Found 2026-12-12: no python process, PC rebooted 2026-12-11, no `abstractions.csv`, no error in the log. Needs ~45 GB (estimate), room PC has 32 GB. **Keep `workspace\run_data\ALL`** — `--resume` reuses it.
-- [ ] Paste 2 files into `scripts\`: `run_subset_mining.py` (269 lines, CRLF `490E5A0F4286`) and NEW `lowmem_mining.py` (411 lines, CRLF `64DA8D9039CD`)
+- [x] *(done 2026-12-12; room hashes `958C5A65AFDD` / `6C8FF277F491` = blank lines only, code identical)* Paste 2 files into `scripts\`: `run_subset_mining.py` (269 lines, CRLF `490E5A0F4286`) and NEW `lowmem_mining.py` (411 lines, CRLF `64DA8D9039CD`)
 - [ ] **1. ALL mining** (slow, overnight) — use `.\data`, NOT `..\..\data`; after a reboot repeat the same command with a new log name:
       `python run_subset_mining.py --data-dir .\data --k 7 --y 3 --start-year 2013 --cohort all --keep-abstractions --resume > ..\mining_all_2.log 2>&1`
 - [ ] Send Claude the last lines of the ALL mining output

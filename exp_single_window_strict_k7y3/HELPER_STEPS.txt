@@ -59,7 +59,7 @@ STEP 2 + STEP 3 - PATIENT LISTS AND 6 SMALL MINING RUNS
 
 To check progress (optional): open a second cmd window, type the pushd
 line, then type:
-   powershell -Command "Get-Content ..\mining_yesno.log -Tail 20 -Wait"
+   type ..\mining_yesno.log
 
 8. It is finished when the path with ">" comes back in the first window.
 9. Send Noam a photo of the last 20 lines of mining_yesno.log.

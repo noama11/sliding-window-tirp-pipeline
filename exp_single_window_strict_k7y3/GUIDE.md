@@ -1,12 +1,12 @@
 # GUIDE - where we are, and what to run
 
-## >>> WE ARE HERE: STEP 1 (updated 2026-12-12) <<<
+## >>> WE ARE HERE: STEP 3 (updated 2026-12-14) <<<
 
 | Step | What | Status |
 |---|---|---|
-| 1 | Mine patterns on ALL patients | **NOW** - files are in the room, run the command |
-| 2 | Write the patient lists | waiting for step 1 |
-| 3 | Mine YES / NO patterns, 6 runs | waiting for step 2 |
+| 1 | Mine patterns on ALL patients | **DONE** - 2026-12-12 19:27, 2,773 patterns x 83,982 patients |
+| 2 | Write the patient lists | **DONE** - 2026-12-14: dev 37,972 (2,853 stroke), test 16,274 (1,223), 5 folds of ~30,377 |
+| 3 | Mine YES / NO patterns, 6 runs | **NOW** - run the commands |
 | 4 | Train the model, with and without patterns | waiting for step 3 |
 | 5 | Compare: do the patterns help? | waiting for step 4 |
 
@@ -83,9 +83,11 @@ type ..\splits.log
 
 **Commands:**
 ```cmd
-copy ..\mining\splits_2013-2020_y3\mining_commands.txt run_yesno.bat
+powershell -Command "(Get-Content ..\mining\splits_2013-2020_y3\mining_commands.txt) -replace '[A-Z]:\\R10-Headquarters','Z:\R10-Headquarters' | Set-Content run_yesno.bat"
 call run_yesno.bat > ..\mining_yesno.log 2>&1
 ```
+
+**Why not `copy`:** the lists hold paths on `V:`, the letter `pushd` gave on 2026-12-14. `pushd` can pick another letter next time; `Z:` is the fixed mapping of the same share.
 
 **See the log:**
 ```cmd

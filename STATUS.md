@@ -3,7 +3,7 @@
 **Read this first.** Living state file for the whole effort. Update it at the end
 of any session that changes state — see [Update protocol](#update-protocol).
 
-Last updated: **2026-12-12**
+Last updated: **2026-12-14**
 Phase: **TWO DESIGNS.** (1) The cutoff design: static-only **0.7483**,
 +patterns **0.7547**, CHA2DS2-VASc **0.7010** — the static model carries 88% of
 the lift, the 50 TIRPs add **+0.0064** (§5h run C, §5i run A).
@@ -28,13 +28,13 @@ Details: `exp_single_window_strict_k7y3/README.md`.
 - [x] Re-paste fixed `run_subset_mining.py` (md5 dedup, host-verified byte-identical output) — CRLF `A5200C02E000`, 260 lines. *(done 2026-12-05; room hash `7A5439566D9D` = blank line 174 moved to the end, code identical)*
 - [x] 2nd ALL mining attempt (2026-12-05 15:26): data prep OK (120,857,625 rows, 0 dups, 5287s), then **died in the Mediator**. Found 2026-12-12: no python process, PC rebooted 2026-12-11, no `abstractions.csv`, no error in the log. Needs ~45 GB (estimate), room PC has 32 GB. **Keep `workspace\run_data\ALL`** — `--resume` reuses it.
 - [x] *(done 2026-12-12; room hashes `958C5A65AFDD` / `6C8FF277F491` = blank lines only, code identical)* Paste 2 files into `scripts\`: `run_subset_mining.py` (269 lines, CRLF `490E5A0F4286`) and NEW `lowmem_mining.py` (411 lines, CRLF `64DA8D9039CD`)
-- [ ] **1. ALL mining** (slow, overnight) — use `.\data`, NOT `..\..\data`; after a reboot repeat the same command with a new log name:
+- [x] **1. ALL mining** — *DONE 2026-12-12, 14:57 to 19:27 (4.5 h, batched, 4 workers): Mediator 174,345,496 abstraction rows in 8131s; KarmaLego 4558s; n_all=84,285, n_filt=83,984; patterns L2 1,499 / L3 1,035 / L4 216 / L5 not visible in the log (23 by subtraction) / L6 0; `results.csv` = 2,773 patterns x 83,982 patients* — use `.\data`, NOT `..\..\data`; after a reboot repeat the same command with a new log name:
       `python run_subset_mining.py --data-dir .\data --k 7 --y 3 --start-year 2013 --cohort all --keep-abstractions --resume > ..\mining_all_2.log 2>&1`
-- [ ] Send Claude the last lines of the ALL mining output
-- [ ] **2. Write the patient lists:**
+- [x] Send Claude the last lines of the ALL mining output *(done 2026-12-12)*
+- [x] **2. Write the patient lists** — *DONE 2026-12-14: cohort 54,246 (4,076 stroke 2020–22, 7.51%) after removing 29,736 dead before 2020; dev 37,972 (2,853) / test 16,274 (1,223); folds y3fold1–5 ~30,377 (2,266–2,297 stroke), y3dev 37,972. Lists hold `V:\` paths — build `run_yesno.bat` with the Z: rewrite in GUIDE step 3*
       `python run_single_window_strict.py --write-splits --data-dir ..\..\..\data_full --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature`
-- [ ] Send Claude the output (patients per list, stroke counts)
-- [ ] **3. YES/NO mining, 6 runs** — the 6 `python` lines in
+- [x] Send Claude the output (patients per list, stroke counts) *(done 2026-12-14)*
+- [ ] **3. YES/NO mining, 6 runs** **<- NEXT** — the 6 `python` lines in
       `..\mining\splits_2013-2020_y3\mining_commands.txt`, one after another
 - [ ] **4a. Model with patterns:**
       `python run_single_window_strict.py --data-dir ..\..\..\data_full --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature`
@@ -43,11 +43,8 @@ Details: `exp_single_window_strict_k7y3/README.md`.
       `python ..\..\try-tirp-prediction\compare_runs.py --runs ..\output\strict_k7y3_static ..\output\strict_k7y3`
 - [ ] Send Claude `..\output\strict_k7y3\RESULTS.txt` and the compare output
 
-**Room state, 2026-12-12:** ALL mining died (see TODO); the batched version is
-host-verified and waits to be pasted. Before that, the 3 strict files were pasted in
-`...\exp_single_window_strict_k7y3\scripts\`, checksums verified. **NEXT: the ALL
-mining** (`--data-dir .\data` — NOT `..\..\data`, §5j). Then `--write-splits` →
-6 YES/NO mining runs → model + `--no-patterns` → `compare_runs.py`.
+**Room state, 2026-12-12:** ALL mining finished with the batched version (see
+TODO). patient lists written 2026-12-14. **NEXT: 6 YES/NO mining runs** → model + `--no-patterns` → `compare_runs.py`.
 
 Still open, cutoff design: **+0.0064 has no confidence interval yet** — run
 `compare_runs.py` (not yet pasted into the room), then run B (§1).
@@ -66,7 +63,7 @@ Still open, cutoff design: **+0.0064 has no confidence interval yet** — run
 | Stage 3 training + SHAP      | **done** — runs A (static) and C (+patterns), clean cohort |
 | Cohort definition            | **fixed** — §5g (cohort from the ALL matrix)    |
 | `--no-patterns` control      | **done** — run A, 0.7483 (§5i)                  |
-| Single-window STRICT design  | **in progress in the room** — ALL mining next (§5j) |
+| Single-window STRICT design  | **in progress in the room** — ALL mining done, patient lists next (§5j) |
 
 **Cutoff design: two things left, in this order.**
 

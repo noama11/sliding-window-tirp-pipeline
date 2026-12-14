@@ -5,22 +5,15 @@ Steps and commands of the current experiment: `exp_single_window_strict_k7y3/GUI
 
 ## 0. Before connecting
 
-**Approval to send room screenshots to an external AI service: NOT CONFIRMED.**
-Every screenshot leaves the room. Until the user says the room's data/security team approved
-this and updates this line, do not view or control the room. Use the manual way instead:
-prepare the command, and the user runs it.
-
-The user does the login and 2FA. Never type or ask for a password.
-
 ## 1. Two computers
 
-| | HOST (laptop) | ROOM (remote desktop window) |
-|---|---|---|
-| Internet | yes | no |
-| Claude's file and shell tools | work here | **do NOT reach it** |
-| How Claude acts | directly | only mouse, keyboard and clipboard in the window |
-| How Claude reads | directly | only by looking at a screenshot |
-| Real patient data | no | **yes** |
+|                               | HOST (laptop) | ROOM (remote desktop window)                     |
+| ----------------------------- | ------------- | ------------------------------------------------ |
+| Internet                      | yes           | no                                               |
+| Claude's file and shell tools | work here     | **do NOT reach it**                              |
+| How Claude acts               | directly      | only mouse, keyboard and clipboard in the window |
+| How Claude reads              | directly      | only by looking at a screenshot                  |
+| Real patient data             | no            | **yes**                                          |
 
 Text goes HOST -> ROOM by paste. Nothing can be copied ROOM -> HOST.
 A command run with Claude's own shell runs on the HOST, never in the room.
@@ -77,22 +70,22 @@ prediction_model\
             *.log                         logs of the runs
 ```
 
-| On the host | In the room |
-|---|---|
-| `sliding-window-tirp-pipeline/pipeline2_py39_selfcontained/X` | `pipline3\X` |
-| `try-tirp-prediction/X` | `pipline3\try-tirp-prediction\X` |
-| `exp_single_window_strict_k7y3/X` | `pipline3\exp_single_window_strict_k7y3\X` |
+| On the host                                                   | In the room                                |
+| ------------------------------------------------------------- | ------------------------------------------ |
+| `sliding-window-tirp-pipeline/pipeline2_py39_selfcontained/X` | `pipline3\X`                               |
+| `try-tirp-prediction/X`                                       | `pipline3\try-tirp-prediction\X`           |
+| `exp_single_window_strict_k7y3/X`                             | `pipline3\exp_single_window_strict_k7y3\X` |
 
 ## 5. Moving around (CMD)
 
-| Goal | Command |
-|---|---|
-| Where am I | `cd` |
-| Folders only | `dir /b /ad` |
-| Files, newest first | `dir /o-d` |
-| Into a folder / up | `cd scripts` / `cd ..` |
-| Is Python running | `tasklist /fi "imagename eq python.exe"` |
-| File checksum | `powershell -Command "Get-FileHash FILE"` |
+| Goal                | Command                                   |
+| ------------------- | ----------------------------------------- |
+| Where am I          | `cd`                                      |
+| Folders only        | `dir /b /ad`                              |
+| Files, newest first | `dir /o-d`                                |
+| Into a folder / up  | `cd scripts` / `cd ..`                    |
+| Is Python running   | `tasklist /fi "imagename eq python.exe"`  |
+| File checksum       | `powershell -Command "Get-FileHash FILE"` |
 
 Navigate with CMD, not Explorer: text is easier to read than icons, and a double-click can open a data file.
 Do not run `dir /s` or `tree` on `workspace` or `mining`.
@@ -102,9 +95,7 @@ Do not run `dir /s` or `tree` on `workspace` or `mining`.
 
 ## 6. Rules
 
-- **No patient-level data on screen.** Never `type` or open a `.csv`, patient list, or anything in `data_full`,
-  `data`, `workspace` or `mining`. Only logs, errors and approved aggregate numbers.
-  If patient data appears: `cls`, stop, take no more screenshots, tell the user.
+- wokr only inside noam folder
 - Ask the user before deleting, moving or overwriting anything, and before starting a long run.
 - Before starting a run, check that Python is not already running and that the log name is not used.
   `>` overwrites an old log.

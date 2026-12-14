@@ -6,7 +6,7 @@
 |---|---|---|
 | 1 | Mine patterns on ALL patients | **DONE** - 2026-12-12 19:27, 2,773 patterns x 83,982 patients |
 | 2 | Write the patient lists | **DONE** - 2026-12-14: dev 37,972 (2,853 stroke), test 16,274 (1,223), 5 folds of ~30,377 |
-| 3 | Mine YES / NO patterns, 6 runs | **NOW** - run the commands |
+| 3 | Mine YES / NO patterns, 6 runs | **RUNNING** - `run_yesno.bat` built 2026-12-14 (6 commands, Z: paths) |
 | 4 | Train the model, with and without patterns | waiting for step 3 |
 | 5 | Compare: do the patterns help? | waiting for step 4 |
 
@@ -83,11 +83,12 @@ type ..\splits.log
 
 **Commands:**
 ```cmd
-powershell -Command "(Get-Content ..\mining\splits_2013-2020_y3\mining_commands.txt) -replace '[A-Z]:\\R10-Headquarters','Z:\R10-Headquarters' | Set-Content run_yesno.bat"
+python -c "import re;d=r'Z:\R10-Headquarters\R10-AF\Noam\prediction_model\pipline3\exp_single_window_strict_k7y3';s=open(d+r'\mining\splits_2013-2020_y3\mining_commands.txt').read();open(d+r'\scripts\run_yesno.bat','w').write(re.sub(r'[A-Z]:\\R10-Headquarters',r'Z:\\R10-Headquarters',s));print('OK')"
+findstr /c:"--tag" run_yesno.bat | find /c "Z:\R10"
 call run_yesno.bat > ..\mining_yesno.log 2>&1
 ```
 
-**Why not `copy`:** the lists hold paths on `V:`, the letter `pushd` gave on 2026-12-14. `pushd` can pick another letter next time; `Z:` is the fixed mapping of the same share.
+**Why not `copy`:** the lists hold paths on `V:`, the letter `pushd` gave on 2026-12-14. `pushd` can pick another letter next time; `Z:` is the fixed mapping of the same share. Full `Z:` paths, because relative paths failed from a `pushd` drive on 2026-12-14 (in PowerShell, and in this one-liner). Expect `OK` then `6`.
 
 **See the log:**
 ```cmd

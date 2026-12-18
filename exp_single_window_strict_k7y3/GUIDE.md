@@ -88,7 +88,7 @@ findstr /c:"--tag" run_yesno.bat | find /c "\\10.100.117.220\Projects$"
 call run_yesno.bat > ..\mining_yesno_2.log 2>&1
 ```
 
-**Why not `copy`:** the lists hold `V:` paths. Drive letters change (`pushd` gives a new one; `Z:` vanished after a reboot), so the .bat uses the network path `\10.100.117.220\...`. Expect `OK` then `6`. Keep the job's CMD window open (the 1st try died when it closed).
+**Why not `copy`:** the lists hold `V:` paths. Drive letters change (`pushd` gives a new one; `Z:` vanished after a reboot), so the .bat uses the network path `\\10.100.117.220\...`. Expect `OK` then `6`. Keep the job's CMD window open (the 1st try died when it closed).
 
 **See the log:**
 ```cmd

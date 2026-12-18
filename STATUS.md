@@ -34,7 +34,7 @@ Details: `exp_single_window_strict_k7y3/README.md`.
 - [x] **2. Write the patient lists** — *DONE 2026-12-14: cohort 54,246 (4,076 stroke 2020–22, 7.51%) after removing 29,736 dead before 2020; dev 37,972 (2,853) / test 16,274 (1,223); folds y3fold1–5 ~30,377 (2,266–2,297 stroke), y3dev 37,972. Lists hold `V:\` paths — build `run_yesno.bat` with the Z: rewrite in GUIDE step 3*
       `python run_single_window_strict.py --write-splits --data-dir ..\..\..\data_full --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature`
 - [x] Send Claude the output (patients per list, stroke counts) *(done 2026-12-14)*
-- [ ] **3. YES/NO mining, 6 runs** **<- RUNNING since 2026-12-14 22:15** (`run_yesno.bat`, Z: paths, log `..\mining_yesno.log`; fold 1 started, no errors) — the 6 `python` lines in
+- [ ] **3. YES/NO mining, 6 runs** **<- RUNNING, restarted 2026-12-18** (`run_yesno.bat` rebuilt with UNC paths, log `..\mining_yesno_2.log`). 1st try (`mining_yesno.log`) died silently on 2026-12-14 ~1 min after start, during the raw_events index (normally ~440 s); likely its CMD window closed — the 6 `python` lines in
       `..\mining\splits_2013-2020_y3\mining_commands.txt`, one after another
 - [ ] **4a. Model with patterns:**
       `python run_single_window_strict.py --data-dir ..\..\..\data_full --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature`

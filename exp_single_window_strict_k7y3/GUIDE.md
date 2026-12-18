@@ -1,12 +1,12 @@
 # GUIDE - where we are, and what to run
 
-## >>> WE ARE HERE: STEP 3 (updated 2026-12-14) <<<
+## >>> WE ARE HERE: STEP 3 (updated 2026-12-18) <<<
 
 | Step | What | Status |
 |---|---|---|
 | 1 | Mine patterns on ALL patients | **DONE** - 2026-12-12 19:27, 2,773 patterns x 83,982 patients |
 | 2 | Write the patient lists | **DONE** - 2026-12-14: dev 37,972 (2,853 stroke), test 16,274 (1,223), 5 folds of ~30,377 |
-| 3 | Mine YES / NO patterns, 6 runs | **RUNNING** - `run_yesno.bat` built 2026-12-14 (6 commands, Z: paths) |
+| 3 | Mine YES / NO patterns, 6 runs | **RUNNING** - restarted 2026-12-18 16:07, log `..\mining_yesno_2.log` (1st try died 2026-12-14) |
 | 4 | Train the model, with and without patterns | waiting for step 3 |
 | 5 | Compare: do the patterns help? | waiting for step 4 |
 
@@ -83,16 +83,16 @@ type ..\splits.log
 
 **Commands:**
 ```cmd
-python -c "import re;d=r'Z:\R10-Headquarters\R10-AF\Noam\prediction_model\pipline3\exp_single_window_strict_k7y3';s=open(d+r'\mining\splits_2013-2020_y3\mining_commands.txt').read();open(d+r'\scripts\run_yesno.bat','w').write(re.sub(r'[A-Z]:\\R10-Headquarters',r'Z:\\R10-Headquarters',s));print('OK')"
-findstr /c:"--tag" run_yesno.bat | find /c "Z:\R10"
-call run_yesno.bat > ..\mining_yesno.log 2>&1
+python -c "import re;u=r'\\10.100.117.220\Projects$\R10-Headquarters';d=u+r'\R10-AF\Noam\prediction_model\pipline3\exp_single_window_strict_k7y3';s=open(d+r'\mining\splits_2013-2020_y3\mining_commands.txt').read();open(d+r'\scripts\run_yesno.bat','w').write(re.sub(r'[A-Z]:\\R10-Headquarters',lambda m:u,s));print('OK')"
+findstr /c:"--tag" run_yesno.bat | find /c "\\10.100.117.220\Projects$"
+call run_yesno.bat > ..\mining_yesno_2.log 2>&1
 ```
 
-**Why not `copy`:** the lists hold paths on `V:`, the letter `pushd` gave on 2026-12-14. `pushd` can pick another letter next time; `Z:` is the fixed mapping of the same share. Full `Z:` paths, because relative paths failed from a `pushd` drive on 2026-12-14 (in PowerShell, and in this one-liner). Expect `OK` then `6`.
+**Why not `copy`:** the lists hold `V:` paths. Drive letters change (`pushd` gives a new one; `Z:` vanished after a reboot), so the .bat uses the network path `\10.100.117.220\...`. Expect `OK` then `6`. Keep the job's CMD window open (the 1st try died when it closed).
 
 **See the log:**
 ```cmd
-type ..\mining_yesno.log
+type ..\mining_yesno_2.log
 ```
 
 **In the log:** for each run, `YES restricted to the listed patients`, then the Mediator and KarmaLego lines for YES and for NO, then `ALL DONE`.
@@ -103,7 +103,7 @@ type ..\mining_yesno.log
 
 **Done when:** `ALL DONE` appears 6 times. To count them:
 ```cmd
-find /c "ALL DONE" ..\mining_yesno.log
+find /c "ALL DONE" ..\mining_yesno_2.log
 ```
 
 ---

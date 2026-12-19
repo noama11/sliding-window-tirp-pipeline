@@ -38,13 +38,13 @@ Details: `exp_single_window_strict_k7y3/README.md`.
       `..\mining\splits_2013-2020_y3\mining_commands.txt`, one after another
 - [x] **4a. Model with patterns** — *DONE 2026-12-19 (log `..\model_patterns.log`, `..\output\strict_k7y3\RESULTS.txt`); TEST AUC 0.7639, CV val AUC 0.7609 +/- 0.0066*
       `python run_single_window_strict.py --data-dir ..\..\..\data_full --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature`
-- [ ] **4b. Model without patterns** **<- NEXT** (same command + `--no-patterns`)
-- [ ] **4c. Compare:**
+- [x] **4b. Model without patterns** — *DONE 2026-12-19: TEST AUC 0.7621, CV val AUC 0.7615 +/- 0.0051. vs 4a: test +0.0018, CV val -0.0006 -> no visible gain from patterns; needs the CI (4c)* — (same command + `--no-patterns`)
+- [ ] **4c. Compare:** **<- NEXT** (first check `compare_runs.py` is in the room)
       `python ..\..\try-tirp-prediction\compare_runs.py --runs ..\output\strict_k7y3_static ..\output\strict_k7y3`
 - [ ] Send Claude `..\output\strict_k7y3\RESULTS.txt` and the compare output
 
 **Room state, 2026-12-12:** ALL mining finished with the batched version (see
-TODO). patient lists written 2026-12-14; **6 YES/NO mining runs DONE 2026-12-19; 4a done; NEXT: 4b (--no-patterns)** → model + `--no-patterns` → `compare_runs.py`.
+TODO). patient lists written 2026-12-14; **6 YES/NO mining runs DONE 2026-12-19; 4a 0.7639 / 4b 0.7621 done; NEXT: 4c compare_runs.py** → model + `--no-patterns` → `compare_runs.py`.
 
 Still open, cutoff design: **+0.0064 has no confidence interval yet** — run
 `compare_runs.py` (not yet pasted into the room), then run B (§1).

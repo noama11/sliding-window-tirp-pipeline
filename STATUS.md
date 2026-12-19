@@ -39,7 +39,7 @@ Details: `exp_single_window_strict_k7y3/README.md`.
 - [x] **4a. Model with patterns** — *DONE 2026-12-19 (log `..\model_patterns.log`, `..\output\strict_k7y3\RESULTS.txt`); TEST AUC 0.7639, CV val AUC 0.7609 +/- 0.0066*
       `python run_single_window_strict.py --data-dir ..\..\..\data_full --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature`
 - [x] **4b. Model without patterns** — *DONE 2026-12-19: TEST AUC 0.7621, CV val AUC 0.7615 +/- 0.0051. vs 4a: test +0.0018, CV val -0.0006 -> no visible gain from patterns; needs the CI (4c)* — (same command + `--no-patterns`)
-- [ ] **4c. Compare:** **<- NEXT** (first check `compare_runs.py` is in the room)
+- [ ] **4c. Compare:** **<- NEXT** (`compare_runs.py` pasted into `pipline3\try-tirp-prediction\` 2026-12-19, CRLF sha256 `0525E4817E73` verified)
       `python ..\..\try-tirp-prediction\compare_runs.py --runs ..\output\strict_k7y3_static ..\output\strict_k7y3`
 - [ ] Send Claude `..\output\strict_k7y3\RESULTS.txt` and the compare output
 

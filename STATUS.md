@@ -737,7 +737,7 @@ on its own, and it is where seven-eighths of the performance lives.
 
 **The TIRP patterns add +0.0064**, about an eighth of the lift over CHA2DS2-VASc.
 
-### +0.0064 is NOT yet a finding — it has no confidence interval
+### ~~+0.0064 is NOT yet a finding — it has no confidence interval~~ — RESOLVED 2026-12-19: CI [+0.0033, +0.0096], p=0.0005 (see §1)
 
 A difference this small is noise until it has an interval, and computing that
 interval correctly here needs one specific piece of care:

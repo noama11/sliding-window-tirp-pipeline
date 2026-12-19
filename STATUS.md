@@ -6,7 +6,7 @@ of any session that changes state — see [Update protocol](#update-protocol).
 Last updated: **2026-12-19**
 Phase: **TWO DESIGNS.** (1) The cutoff design: static-only **0.7483**,
 +patterns **0.7547**, CHA2DS2-VASc **0.7010** — the static model carries 88% of
-the lift, the 50 TIRPs add **+0.0064** (§5h run C, §5i run A).
+the lift, the 50 TIRPs add **+0.0064, 95% CI [+0.0033, +0.0096]** (§5h run C, §5i run A; CI 2026-12-19).
 (2) The **single-window STRICT** design (§5j, run §5k) — **DONE 2026-12-19:**
 static 0.7621, +patterns 0.7639, delta **+0.0018, 95% CI [−0.0030, +0.0065] — null**: one k=7/y=3 window per patient
 (observe 2013–2019, predict 2020–2022), 70/30 patient split, 5-fold CV, and
@@ -47,8 +47,7 @@ Details: `exp_single_window_strict_k7y3/README.md`.
 **Room state, 2026-12-12:** ALL mining finished with the batched version (see
 TODO). patient lists written 2026-12-14; **6 YES/NO mining runs DONE 2026-12-19; 4a 0.7639 / 4b 0.7621 done; NEXT: 4c compare_runs.py** → model + `--no-patterns` → `compare_runs.py`.
 
-Still open, cutoff design: **+0.0064 has no confidence interval yet** — run
-`compare_runs.py` (not yet pasted into the room), then run B (§1).
+Still open, cutoff design: CI done 2026-12-19 (+0.0064 [+0.0033, +0.0096]); next run B (§1).
 
 ---
 
@@ -66,9 +65,19 @@ Still open, cutoff design: **+0.0064 has no confidence interval yet** — run
 | `--no-patterns` control      | **done** — run A, 0.7483 (§5i)                  |
 | Single-window STRICT design  | **DONE 2026-12-19** — +0.0018 AUC from patterns, 95% CI [−0.0030, +0.0065], p=0.48: **null result** (§5k) |
 
-**Cutoff design: two things left, in this order.**
+**Cutoff design: CI done 2026-12-19 (+0.0064 is real). Left: run B.**
 
-### 1. Put a confidence interval on +0.0064 — nothing to re-run
+### ~~1. Put a confidence interval on +0.0064~~ — **DONE 2026-12-19**
+
+**Result (`pipline3\try-tirp-prediction\compare_AC.log`):** run C beats run A by
+**+0.0064, 95% CI [+0.0033, +0.0096], p = 0.0005** (the smallest p 2,000 iterations
+can show) — **CI excludes 0, reportable as an improvement.** 65,163 rows / 13,841
+patients; patient-level CI 1.01× the row-level one. CHA2DS2-VASc 0.7010.
+Contrast with the STRICT design (§5k): +0.0018, CI [−0.0030, +0.0065], which still
+contains +0.0064 — the two results do not contradict each other; the strict test set
+(16,274 rows) is smaller and its CI is wider.
+
+*Original plan, kept for the record:*
 
 `compare_runs.py` is built and rehearsed on the host but **not yet pasted into the
 room**. It reads `test_predictions.csv` from the finished run directories; no model
@@ -116,7 +125,7 @@ same window* — utilisation, not physiology. That is the confound P3 divides ou
 | --- | --- | --- | --- |
 | CHA2DS2-VASc | model-free | 0.7010 | −0.0473 |
 | **A** static only | 17 | **0.7483** | — |
-| **C** + P3-normalised TIRPs | 67 | **0.7547** | **+0.0064** *(no CI yet)* |
+| **C** + P3-normalised TIRPs | 67 | **0.7547** | **+0.0064** [+0.0033, +0.0096], p=0.0005 |
 | B + raw pattern counts | 67 | not run | — |
 
 ---

@@ -330,6 +330,9 @@ characters. Full command table, files and logs: `STATUS.md` §5k.
 Step 5 the same day: `compare_runs.py` gives +0.0018, 95% CI [−0.0030, +0.0065],
 p = 0.48 — the interval includes zero, so the STRICT design is a null result for
 the patterns. CHA2DS2-VASc 0.7052 on the same 16,274 test patients.
+Also 2026-12-19: the cutoff design finally got its CI (`compare_AC.log`): run C vs A
++0.0064, 95% CI [+0.0033, +0.0096], p = 0.0005 — a real but small gain. The strict
+CI [−0.0030, +0.0065] still contains it, so the designs agree within noise.
 
 **2026-12-12 — ALL mining made to fit in 32 GB (`lowmem_mining.py`).** The 2nd
 K=7 ALL run died silently in the Mediator; the engine loads all 120.9M rows

@@ -7,7 +7,8 @@ Last updated: **2026-12-19**
 Phase: **TWO DESIGNS.** (1) The cutoff design: static-only **0.7483**,
 +patterns **0.7547**, CHA2DS2-VASc **0.7010** — the static model carries 88% of
 the lift, the 50 TIRPs add **+0.0064** (§5h run C, §5i run A).
-(2) The **single-window STRICT** design (§5j): one k=7/y=3 window per patient
+(2) The **single-window STRICT** design (§5j, run §5k) — **DONE 2026-12-19:**
+static 0.7621, +patterns 0.7639, delta **+0.0018, 95% CI [−0.0030, +0.0065] — null**: one k=7/y=3 window per patient
 (observe 2013–2019, predict 2020–2022), 70/30 patient split, 5-fold CV, and
 **YES/NO mining redone per fold** on training patients only. This replaces
 `try-tirp-prediction/try-single-window/`, whose YES/NO mining saw test labels
@@ -39,9 +40,9 @@ Details: `exp_single_window_strict_k7y3/README.md`.
 - [x] **4a. Model with patterns** — *DONE 2026-12-19 (log `..\model_patterns.log`, `..\output\strict_k7y3\RESULTS.txt`); TEST AUC 0.7639, CV val AUC 0.7609 +/- 0.0066*
       `python run_single_window_strict.py --data-dir ..\..\..\data_full --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature`
 - [x] **4b. Model without patterns** — *DONE 2026-12-19: TEST AUC 0.7621, CV val AUC 0.7615 +/- 0.0051. vs 4a: test +0.0018, CV val -0.0006 -> no visible gain from patterns; needs the CI (4c)* — (same command + `--no-patterns`)
-- [ ] **4c. Compare:** **<- NEXT** (`compare_runs.py` pasted into `pipline3\try-tirp-prediction\` 2026-12-19, CRLF sha256 `0525E4817E73` verified)
+- [x] **4c. Compare** — *DONE 2026-12-19 (`..\compare.log`): +0.0018, 95% CI [−0.0030, +0.0065], p=0.48, CI INCLUDES 0. CHA2DS2-VASc 0.7052.*
       `python ..\..\try-tirp-prediction\compare_runs.py --runs ..\output\strict_k7y3_static ..\output\strict_k7y3`
-- [ ] Send Claude `..\output\strict_k7y3\RESULTS.txt` and the compare output
+- [x] Send Claude `..\output\strict_k7y3\RESULTS.txt` and the compare output *(done 2026-12-19)*
 
 **Room state, 2026-12-12:** ALL mining finished with the batched version (see
 TODO). patient lists written 2026-12-14; **6 YES/NO mining runs DONE 2026-12-19; 4a 0.7639 / 4b 0.7621 done; NEXT: 4c compare_runs.py** → model + `--no-patterns` → `compare_runs.py`.
@@ -63,7 +64,7 @@ Still open, cutoff design: **+0.0064 has no confidence interval yet** — run
 | Stage 3 training + SHAP      | **done** — runs A (static) and C (+patterns), clean cohort |
 | Cohort definition            | **fixed** — §5g (cohort from the ALL matrix)    |
 | `--no-patterns` control      | **done** — run A, 0.7483 (§5i)                  |
-| Single-window STRICT design  | **steps 1–4 done in the room** — test AUC 0.7639 with patterns vs 0.7621 without; step 5 (`compare_runs.py` CI) next (§5k) |
+| Single-window STRICT design  | **DONE 2026-12-19** — +0.0018 AUC from patterns, 95% CI [−0.0030, +0.0065], p=0.48: **null result** (§5k) |
 
 **Cutoff design: two things left, in this order.**
 
@@ -954,7 +955,7 @@ so the size of it is visible rather than assumed.
 
 ---
 
-## 5k. STRICT run in the room (2026-12-12 → 2026-12-19) — what ran, what it made, what it gave
+## 5k. STRICT run in the room (2026-12-12 → 2026-12-19) — COMPLETE: patterns add nothing (+0.0018, CI includes 0)
 
 Every command ran in room CMD from `pipline3\exp_single_window_strict_k7y3\scripts\`
 after `pushd "\\10.100.117.220\Projects$\R10-Headquarters\R10-AF\Noam\prediction_model\pipline3\exp_single_window_strict_k7y3\scripts"`.
@@ -972,7 +973,7 @@ Logs are in `pipline3\exp_single_window_strict_k7y3\` (one folder up from `scrip
 | 3 y3dev resume | `python run_subset_mining.py ... --patients "...\y3dev.txt" --tag y3dev --results-dir "...\mining" --resume` (UNC paths) | `mining_yesno_3.log` | 2026-12-19, on a stronger room computer; `ALL DONE` 12:46 |
 | 4a with patterns | `python run_single_window_strict.py --data-dir ..\..\..\data_full --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature` | `model_patterns.log` | `output\strict_k7y3\` |
 | 4b without | same + `--no-patterns` | `model_static.log` | `output\strict_k7y3_static\` |
-| 5 compare | `python ..\..\try-tirp-prediction\compare_runs.py --runs ..\output\strict_k7y3_static ..\output\strict_k7y3 > ..\compare.log 2>&1` | `compare.log` | **NEXT** |
+| 5 compare | `python ..\..\try-tirp-prediction\compare_runs.py --runs ..\output\strict_k7y3_static ..\output\strict_k7y3 > ..\compare.log 2>&1` | `compare.log` | 2026-12-19: +0.0018 [−0.0030, +0.0065], p=0.48 |
 
 ### Numbers
 
@@ -987,7 +988,11 @@ Logs are in `pipline3\exp_single_window_strict_k7y3\` (one folder up from `scrip
 | difference | +0.0018 | −0.0006 |
 
 Top features of 4a include `NOAC_On_Treatment`, several `@@Pair:` patterns (Blood_Glucose, Apixaban, eGFR, AST trends), `Ischemic_Heart_Disease`.
-Expected verdict: no proven gain. `compare_runs.py` gives the CI.
+**Step 5 verdict (`compare.log`, paired bootstrap over 16,274 test patients, 2,000 iterations, seed 42):**
+delta **+0.0018, 95% CI [−0.0030, +0.0065], p = 0.48 — CI INCLUDES 0.** CHA2DS2-VASc
+on the same test set: 0.7052. One row per patient, so the patient- and row-level
+CIs agree (0.97×). **The TIRP patterns add no detectable discrimination over the
+static model in the STRICT design.** A null result on a clean, leak-free cohort.
 
 ### Files created in the room during this run
 

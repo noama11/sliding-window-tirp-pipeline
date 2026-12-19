@@ -327,6 +327,9 @@ about nothing here too. `compare_runs.py` pasted into the room for step 5. Two r
 facts learned and now in `STATUS.md` §5k: drive letters from `pushd` (and `Z:`)
 are not stable, so saved commands use UNC paths; and one paste carries ~6,000
 characters. Full command table, files and logs: `STATUS.md` §5k.
+Step 5 the same day: `compare_runs.py` gives +0.0018, 95% CI [−0.0030, +0.0065],
+p = 0.48 — the interval includes zero, so the STRICT design is a null result for
+the patterns. CHA2DS2-VASc 0.7052 on the same 16,274 test patients.
 
 **2026-12-12 — ALL mining made to fit in 32 GB (`lowmem_mining.py`).** The 2nd
 K=7 ALL run died silently in the Mediator; the engine loads all 120.9M rows

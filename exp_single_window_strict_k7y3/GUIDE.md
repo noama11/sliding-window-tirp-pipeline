@@ -1,6 +1,6 @@
 # GUIDE - where we are, and what to run
 
-## >>> WE ARE HERE: STEP 5 (updated 2026-12-19) <<<
+## >>> ALL 5 STEPS DONE (2026-12-19) <<<
 
 | Step | What | Status |
 |---|---|---|
@@ -8,7 +8,7 @@
 | 2 | Write the patient lists | **DONE** - 2026-12-14: dev 37,972 (2,853 stroke), test 16,274 (1,223), 5 folds of ~30,377 |
 | 3 | Mine YES / NO patterns, 6 runs | **DONE** - 2026-12-19 12:46. Folds 1-5 in `mining_yesno_2.log`; y3dev died at 22:54 (computer change), redone with `--resume` in `mining_yesno_3.log` |
 | 4 | Train the model, with and without patterns | **DONE** 2026-12-19: test AUC 0.7639 with patterns, 0.7621 without |
-| 5 | Compare: do the patterns help? | **NOW** |
+| 5 | Compare: do the patterns help? | **DONE** - +0.0018, 95% CI [-0.0030, +0.0065], p=0.48: CI includes 0, no proven gain |
 
 **The experiment:** K = 7, Y = 3. Observe 2013-2019, predict a stroke in 2020-2022.
 

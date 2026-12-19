@@ -36,7 +36,7 @@ Details: `exp_single_window_strict_k7y3/README.md`.
 - [x] Send Claude the output (patients per list, stroke counts) *(done 2026-12-14)*
 - [x] **3. YES/NO mining, 6 runs** — *DONE 2026-12-19 12:46: folds 1-5 in `mining_yesno_2.log` (fold1 YES 2,267 / NO 6,801); y3dev NO died 2026-12-18 22:54 with no error, resumed on a stronger room computer with `--resume` -> `mining_yesno_3.log` (YES 2,854). 1st try `mining_yesno.log` died 2026-12-14.*
       `..\mining\splits_2013-2020_y3\mining_commands.txt`, one after another
-- [ ] **4a. Model with patterns:** **<- NEXT**
+- [ ] **4a. Model with patterns:** **<- RUNNING since 2026-12-19 ~13:00** (log `..\model_patterns.log`, stronger room computer)
       `python run_single_window_strict.py --data-dir ..\..\..\data_full --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature`
 - [ ] **4b. Model without patterns** (same command + `--no-patterns`)
 - [ ] **4c. Compare:**
@@ -44,7 +44,7 @@ Details: `exp_single_window_strict_k7y3/README.md`.
 - [ ] Send Claude `..\output\strict_k7y3\RESULTS.txt` and the compare output
 
 **Room state, 2026-12-12:** ALL mining finished with the batched version (see
-TODO). patient lists written 2026-12-14; **6 YES/NO mining runs DONE 2026-12-19; NEXT: 4a model** → model + `--no-patterns` → `compare_runs.py`.
+TODO). patient lists written 2026-12-14; **6 YES/NO mining runs DONE 2026-12-19; 4a model RUNNING** → model + `--no-patterns` → `compare_runs.py`.
 
 Still open, cutoff design: **+0.0064 has no confidence interval yet** — run
 `compare_runs.py` (not yet pasted into the room), then run B (§1).

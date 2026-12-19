@@ -1,13 +1,13 @@
 # GUIDE - where we are, and what to run
 
-## >>> WE ARE HERE: STEP 3 (updated 2026-12-18) <<<
+## >>> WE ARE HERE: STEP 4 (updated 2026-12-19) <<<
 
 | Step | What | Status |
 |---|---|---|
 | 1 | Mine patterns on ALL patients | **DONE** - 2026-12-12 19:27, 2,773 patterns x 83,982 patients |
 | 2 | Write the patient lists | **DONE** - 2026-12-14: dev 37,972 (2,853 stroke), test 16,274 (1,223), 5 folds of ~30,377 |
-| 3 | Mine YES / NO patterns, 6 runs | **RUNNING** - restarted 2026-12-18 16:07, log `..\mining_yesno_2.log` (1st try died 2026-12-14) |
-| 4 | Train the model, with and without patterns | waiting for step 3 |
+| 3 | Mine YES / NO patterns, 6 runs | **DONE** - 2026-12-19 12:46. Folds 1-5 in `mining_yesno_2.log`; y3dev died at 22:54 (computer change), redone with `--resume` in `mining_yesno_3.log` |
+| 4 | Train the model, with and without patterns | **NOW** |
 | 5 | Compare: do the patterns help? | waiting for step 4 |
 
 **The experiment:** K = 7, Y = 3. Observe 2013-2019, predict a stroke in 2020-2022.

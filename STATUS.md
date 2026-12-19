@@ -36,7 +36,7 @@ Details: `exp_single_window_strict_k7y3/README.md`.
 - [x] Send Claude the output (patients per list, stroke counts) *(done 2026-12-14)*
 - [x] **3. YES/NO mining, 6 runs** — *DONE 2026-12-19 12:46: folds 1-5 in `mining_yesno_2.log` (fold1 YES 2,267 / NO 6,801); y3dev NO died 2026-12-18 22:54 with no error, resumed on a stronger room computer with `--resume` -> `mining_yesno_3.log` (YES 2,854). 1st try `mining_yesno.log` died 2026-12-14.*
       `..\mining\splits_2013-2020_y3\mining_commands.txt`, one after another
-- [x] **4a. Model with patterns** — *DONE 2026-12-19 (log `..\model_patterns.log`, `..\output\strict_k7y3\RESULTS.txt`); AUC: TBD*
+- [x] **4a. Model with patterns** — *DONE 2026-12-19 (log `..\model_patterns.log`, `..\output\strict_k7y3\RESULTS.txt`); TEST AUC 0.7639, CV val AUC 0.7609 +/- 0.0066*
       `python run_single_window_strict.py --data-dir ..\..\..\data_full --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature`
 - [ ] **4b. Model without patterns** **<- NEXT** (same command + `--no-patterns`)
 - [ ] **4c. Compare:**

@@ -3,7 +3,7 @@
 **Read this first.** Living state file for the whole effort. Update it at the end
 of any session that changes state — see [Update protocol](#update-protocol).
 
-Last updated: **2026-12-14**
+Last updated: **2026-12-19**
 Phase: **TWO DESIGNS.** (1) The cutoff design: static-only **0.7483**,
 +patterns **0.7547**, CHA2DS2-VASc **0.7010** — the static model carries 88% of
 the lift, the 50 TIRPs add **+0.0064** (§5h run C, §5i run A).
@@ -63,7 +63,7 @@ Still open, cutoff design: **+0.0064 has no confidence interval yet** — run
 | Stage 3 training + SHAP      | **done** — runs A (static) and C (+patterns), clean cohort |
 | Cohort definition            | **fixed** — §5g (cohort from the ALL matrix)    |
 | `--no-patterns` control      | **done** — run A, 0.7483 (§5i)                  |
-| Single-window STRICT design  | **in progress in the room** — ALL mining done, patient lists next (§5j) |
+| Single-window STRICT design  | **steps 1–4 done in the room** — test AUC 0.7639 with patterns vs 0.7621 without; step 5 (`compare_runs.py` CI) next (§5k) |
 
 **Cutoff design: two things left, in this order.**
 
@@ -953,6 +953,61 @@ patients actually drive the Z-test. The driver prints the per-fold YES/NO counts
 so the size of it is visible rather than assumed.
 
 ---
+
+## 5k. STRICT run in the room (2026-12-12 → 2026-12-19) — what ran, what it made, what it gave
+
+Every command ran in room CMD from `pipline3\exp_single_window_strict_k7y3\scripts\`
+after `pushd "\\10.100.117.220\Projects$\R10-Headquarters\R10-AF\Noam\prediction_model\pipline3\exp_single_window_strict_k7y3\scripts"`.
+Logs are in `pipline3\exp_single_window_strict_k7y3\` (one folder up from `scripts\`).
+
+### Commands, in the order they ran
+
+| Step | Command (abridged) | Log | Result |
+| --- | --- | --- | --- |
+| 1 ALL mining | `python run_subset_mining.py --data-dir .\data --k 7 --y 3 --start-year 2013 --cohort all --keep-abstractions --resume` | `mining_all_2.log` | 2026-12-12 14:57–19:27; 2,773 patterns × 83,982 patients |
+| 2 patient lists | `python run_single_window_strict.py --write-splits --data-dir ..\..\..\data_full --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature` | `splits.log` | 2026-12-14; see numbers below |
+| 3 build .bat | `python -c "...re.sub([A-Z]:\\R10-Headquarters -> \\10.100.117.220\Projects$\R10-Headquarters...)"` (full line in `GUIDE.md` step 3) | — | `run_yesno.bat`, 6 commands, UNC paths |
+| 3 YES/NO, try 1 | `call run_yesno.bat > ..\mining_yesno.log 2>&1` | `mining_yesno.log` | **died** 2026-12-14 ~22:16, during the raw_events index, no error |
+| 3 YES/NO, try 2 | `call run_yesno.bat > ..\mining_yesno_2.log 2>&1` | `mining_yesno_2.log` | 2026-12-18 16:07 → folds 1–5 `ALL DONE`; y3dev YES done, **died** 22:54 in the NO Mediator, no error |
+| 3 y3dev resume | `python run_subset_mining.py ... --patients "...\y3dev.txt" --tag y3dev --results-dir "...\mining" --resume` (UNC paths) | `mining_yesno_3.log` | 2026-12-19, on a stronger room computer; `ALL DONE` 12:46 |
+| 4a with patterns | `python run_single_window_strict.py --data-dir ..\..\..\data_full --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature` | `model_patterns.log` | `output\strict_k7y3\` |
+| 4b without | same + `--no-patterns` | `model_static.log` | `output\strict_k7y3_static\` |
+| 5 compare | `python ..\..\try-tirp-prediction\compare_runs.py --runs ..\output\strict_k7y3_static ..\output\strict_k7y3 > ..\compare.log 2>&1` | `compare.log` | **NEXT** |
+
+### Numbers
+
+- **Cohort (step 2):** 83,982 in the ALL matrix → 29,736 dead before 2020 removed → **54,246 patients, 4,076 stroke 2020–22 (7.51%)**; 6,736 with a prior stroke in 2013–19. Dev 37,972 (2,853 stroke) / test 16,274 (1,223). Fold lists `y3fold1–5` 30,377–30,378 patients (2,266–2,297 stroke), `y3dev` 37,972.
+- **YES/NO (step 3):** fold 1: 30,377/30,377 listed patients found in raw_events; YES 2,267 (label count 2,266), NO 6,801. y3dev YES 2,854 (label 2,853). Index pass 437–481 s; one fold ≈ 1.5 h.
+- **Models (step 4):**
+
+| Run | Test AUC | CV val AUC |
+| --- | --- | --- |
+| 4a static + patterns (`strict_k7y3`) | **0.7639** | 0.7609 ± 0.0066 |
+| 4b static only (`strict_k7y3_static`) | **0.7621** | 0.7615 ± 0.0051 |
+| difference | +0.0018 | −0.0006 |
+
+Top features of 4a include `NOAC_On_Treatment`, several `@@Pair:` patterns (Blood_Glucose, Apixaban, eGFR, AST trends), `Ischemic_Heart_Disease`.
+Expected verdict: no proven gain. `compare_runs.py` gives the CI.
+
+### Files created in the room during this run
+
+| Room path (under `pipline3\`) | What |
+| --- | --- |
+| `exp_single_window_strict_k7y3\mining\splits_2013-2020_y3\` | 6 patient lists + `mining_commands.txt` (paths on `V:`, unusable as-is) |
+| `exp_single_window_strict_k7y3\scripts\run_yesno.bat` | the 6 mining commands with UNC paths; built by the python one-liner |
+| `exp_single_window_strict_k7y3\mining\2013-2020_y3{fold1..5,dev}_{YES,NO}_patterns\` | the 12 per-fold mining legs, each with `subset_manifest.json` |
+| `exp_single_window_strict_k7y3\output\strict_k7y3\`, `...\strict_k7y3_static\` | `RESULTS.txt`, `test_predictions.csv` |
+| `exp_single_window_strict_k7y3\*.log` | `splits`, `mining_yesno` (dead), `mining_yesno_2`, `mining_yesno_3`, `model_patterns`, `model_static` |
+| `try-tirp-prediction\compare_runs.py` | pasted 2026-12-19 in 2 parts; CRLF sha256 `0525E4817E73` matches the host |
+| `exp_single_window_strict_k7y3\scripts\cr_b64.txt` | may exist, empty or partial: a dropped base64 attempt. Safe to delete |
+
+### What went wrong, and the fix (so nobody repeats it)
+
+1. **Drive letters change.** `pushd` gives a new letter each time (V:, Y:, X:, W:, Z: seen) and `Z:` vanished after a reboot. `mining_commands.txt` had `V:` paths → rebuilt as `run_yesno.bat` with UNC paths. Saved commands must use `\\10.100.117.220\Projects$\...`.
+2. **`powershell -Command` and `python -c` started from a pushd drive do not resolve `..\`** (PowerShell looked in `C:\`). Use full UNC paths inside them (single quotes in PowerShell so `$` is not expanded).
+3. **Jobs died silently three times** (2026-12-05, 12-14, 12-18), always with no traceback. Probable cause: the job's CMD window/session ended. Keep that window open and only disconnect. The lowmem `--resume` saved the y3dev Mediator work.
+4. **One paste into the room carries ~6,000 characters.** Larger files go in parts of whole lines, then `Get-FileHash` against the host CRLF sha256.
+5. **2026-12-19 the user moved to a stronger room computer** (4 Mediator workers, 3.2 GB for the model). `tasklist` only sees the current computer.
 
 ## 6. Caveats to report, not hide
 

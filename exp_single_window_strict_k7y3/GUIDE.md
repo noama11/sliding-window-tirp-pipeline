@@ -12,6 +12,8 @@
 
 **The experiment:** K = 7, Y = 3. Observe 2013-2019, predict a stroke in 2020-2022.
 
+**What actually ran** (every command, log, file, failure and fix): `../STATUS.md` §5k.
+
 **Before every step**, open CMD in the room and go to the folder:
 ```cmd
 pushd "\\10.100.117.220\Projects$\R10-Headquarters\R10-AF\Noam\prediction_model\pipline3\exp_single_window_strict_k7y3\scripts"
@@ -140,7 +142,7 @@ type ..\model_static.log
 
 ## STEP 5 - Compare: do the patterns help?
 
-**Before:** `compare_runs.py` must be in `pipline3\try-tirp-prediction\`. Our notes say it was not pasted yet. Check:
+**Before:** `compare_runs.py` must be in `pipline3\try-tirp-prediction\`. Pasted 2026-12-19, hash verified. To check:
 ```cmd
 dir ..\..\try-tirp-prediction\compare_runs.py
 ```

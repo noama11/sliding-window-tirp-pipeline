@@ -86,7 +86,7 @@ under `...\pipline3\try-tirp-prediction\`.
 | `audit.py` | Full cohort audit — mortality, comorbidity blanking, age gradient; the script that found the §3a bugs. |
 | `rate_followup.py` | Tests whether the age inversion is caused by patients dying during the outcome year. |
 | `p3_denominator.py` | Builds and validates a real per-patient event count for the P3 denominator. |
-| `compare_runs.py` | Paired bootstrap over **patients** — says whether an AUC difference between two runs is real. |
+| `compare_runs.py` | Paired bootstrap over **patients** — says whether an AUC difference between two runs is real. In the room since 2026-12-19 (CRLF sha256 `0525E4817E73`). |
 
 ### Patches — applied once, then kept as the undo button
 
@@ -163,6 +163,8 @@ Room steps: its `README.md`.
 | `scripts/config_single.yaml` | Unchanged copy of the `try-single-window/` config. |
 | `scripts/fake_subset_mining.py` | **Host only.** Fakes the 6 per-fold mining runs on the synthetic fixture. |
 | `mining/` | Room-only: ALL matrix, `splits_2013-2020_y3/` (6 patient lists), 12 per-fold YES/NO legs. |
+| `scripts/run_yesno.bat` | Room-only: the 6 YES/NO mining commands from `mining_commands.txt`, rewritten to UNC paths by a python one-liner (GUIDE step 3). |
+| `*.log` (experiment root) | Room-only run logs: `mining_all_2`, `splits`, `mining_yesno` (dead try), `mining_yesno_2`, `mining_yesno_3`, `model_patterns`, `model_static`, `compare`. Which command made which: `STATUS.md` §5k. |
 | `output/strict_k7y3/`, `output/strict_k7y3_static/` | Room-only: the model with patterns and the control without. |
 
 ---

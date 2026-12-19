@@ -316,6 +316,18 @@ NOAC    patients with NO record at all: 2,327 of 5,000 (46.5%) -> all coded On_T
 
 ## D. Session history
 
+**2026-12-14 → 2026-12-19 — STRICT experiment steps 2–4 run in the room.** Patient
+lists written (54,246 patients, 4,076 stroke; dev 37,972 / test 16,274). YES/NO
+mining for the 6 lists took three tries: try 1 died on 12-14 a minute after start,
+try 2 (12-18) finished folds 1–5 and died in y3dev's NO Mediator at 22:54, and
+`--resume` finished y3dev on 12-19 on a stronger room computer. None of the deaths
+left a traceback; the likely cause is the job's window/session ending. Models: test
+AUC 0.7639 with patterns vs 0.7621 without (CV 0.7609 vs 0.7615), so patterns add
+about nothing here too. `compare_runs.py` pasted into the room for step 5. Two room
+facts learned and now in `STATUS.md` §5k: drive letters from `pushd` (and `Z:`)
+are not stable, so saved commands use UNC paths; and one paste carries ~6,000
+characters. Full command table, files and logs: `STATUS.md` §5k.
+
 **2026-12-12 — ALL mining made to fit in 32 GB (`lowmem_mining.py`).** The 2nd
 K=7 ALL run died silently in the Mediator; the engine loads all 120.9M rows
 (~372 bytes each on synthetic rows = ~45 GB). KarmaLego also kept every patient's

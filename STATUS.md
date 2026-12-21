@@ -97,9 +97,15 @@ and halve the interval. Full reasoning in §5i.
 outcomes are written up in advance in §5i so neither can be rationalised after the
 fact.
 
-### 2. Run B — static + raw pattern counts
+### 2. Run B — static + raw pattern counts  **<- NEXT**
 
-Set `rate_normalize: false` in `config.yaml` first:
+**2026-12-19 plan, no shared-file edit:** in `pipline3\try-tirp-prediction\`, make
+`config_B.yaml` = `config.yaml` with `rate_normalize: false` (python one-liner with the
+UNC path; expect `OK`, then `findstr` shows line 70 `false`), then
+`python predict_with_patterns.py --config config_B.yaml --data-dir ..\..\data_full --cohort-from-matrix --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature --out-dir output\run_B_rawcounts > run_B.log 2>&1`.
+Not yet run as of 2026-12-21.
+
+*Original plan:* set `rate_normalize: false` in `config.yaml` first:
 
 ```cmd
 python predict_with_patterns.py --data-dir ..\..\data_full ^

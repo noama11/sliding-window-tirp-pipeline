@@ -27,6 +27,34 @@ pushd "\\10.100.117.220\Projects$\R10-Headquarters\R10-AF\Noam\prediction_model\
 
 ---
 
+## ONE COMMAND - all 5 steps (`run_all_steps.py`, built 2026-12-21, not yet in the room)
+
+**WE ARE HERE:** paste `run_all_steps.py` into the room (3 parts), make the config, dry run.
+
+**Command** (from `scripts\`, in a window you keep open):
+```cmd
+python run_all_steps.py --config config_k7y3.yaml
+```
+- Runs steps 1 -> 5 in order. Each step starts only if the one before passed its check.
+- **If it died** (window closed, reboot): run the **same command** again. Finished steps
+  print `SKIP`; the cut mining job continues with `--resume`.
+- **New experiment:** copy the config, change `single_window:` (k, y, start_year) and
+  `run_all:` (a NEW `name`, and a new `mining_dir` if the patient lists change). Same command.
+- `--dry-run` checks the files and prints the plan; `--status` lists the finished steps.
+
+**See progress** (second window):
+```cmd
+type ..\runs\k7y3_rerun\progress.log
+findstr /c:"STOP" /c:"FAIL" /c:"VERDICT" ..\runs\k7y3_rerun\progress.log
+```
+One log per step in `..\runs\<name>\logs\`. Results: `..\output\<name>\` and `..\output\<name>_static\`.
+
+**It stops with `STOP ...` when:** a step failed (the log is named), the config changed
+under the same name, the mining folder holds legs of a different split, an output folder
+already exists, or another run holds the lock (`pipline3\workspace\run_all.lock`).
+
+---
+
 ## STEP 1 - Mediator + KarmaLego on ALL patients
 
 **What:** find the patterns that appear in at least 20% of all 84,571 patients, 2013-2019. No stroke labels are used.

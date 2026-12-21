@@ -92,6 +92,9 @@ Copy this folder to a new name (e.g. `exp_single_window_strict_k5y1`), delete it
 | `scripts\run_single_window_strict.py` | yes |
 | `scripts\config_single.yaml` | yes |
 | `scripts\fake_subset_mining.py` | **no** — host test only |
+| `scripts\run_all_steps.py` | yes - the one-command driver for steps 1-5 |
+| `scripts\config_k7y3.yaml` | yes - built in the room from `config_single.yaml` + the `run_all:` section |
+| `scripts\fake_miner_cli.py` | **no** — host test of `run_all_steps.py` only |
 | `README.md` | optional |
 
 Tested on the host (2026-11-21) on the synthetic fixture: both planted patterns

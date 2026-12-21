@@ -1,0 +1,111 @@
+# ===========================================================================
+# SINGLE-WINDOW stroke prediction.  ONE fixed (k, y) window per patient.
+#
+# This is NOT the cutoff design of ../config.yaml. There is no temporal
+# separation here: pattern discovery and prediction run on the SAME calendar
+# years, and the only thing separating them is the PATIENT SPLIT --
+# 70% development (5-fold CV, discovery re-run inside every fold) and a 30%
+# test set that is untouched until the final model is frozen.
+#
+# ../config.yaml is left alone so runs A / B / C stay reproducible.
+# ===========================================================================
+
+# --- The window. THE ONLY TWO NUMBERS YOU CHANGE BETWEEN EXPERIMENTS -------
+#   observation years : start_year .. start_year + k - 1   (inclusive)
+#   outcome years     : start_year + k .. start_year + k + y - 1
+#
+# k=7, start_year=2013 -> observe 2013..2019, predict 2020..2022.
+# The pipeline2 results folder for this window is `2013-2020_*_patterns`
+# (KS=2013, KE=KS+k=2020, and KE is EXCLUSIVE -- see ../common.py).
+#
+# WHY NOT 2015..2021 -> 2022..2024, which the experiment brief asked for:
+# stroke ascertainment in this export stops after 2022.
+#   2019: 4,379 | 2020: 2,811 | 2021: 2,272 | 2022: 1,908 | 2023: 6 | no 2024
+# (STATUS.md section 5 -- it is why the cutoff design set END_DATE 2023-01-01.)
+# A 2022-2024 outcome window would be a one-year outcome wearing a three-year
+# label, and 2023/2024 would contribute false negatives. Shifting the whole
+# thing back two years keeps k=7 and y=3 exactly, with all three outcome years
+# carrying real data: 2,811 + 2,272 + 1,908 = 6,991 stroke events.
+single_window:
+  k: 7                       # observation length, YEARS
+  y: 3                       # outcome length, YEARS
+  start_year: 2013           # first observation year
+  # Override either on the command line: --k 5 --y 1 --start-year 2015
+
+# --- Discovery: the SAME test as the cutoff design, per CV fold ------------
+# Identical thresholds to ../config.yaml. Nothing about the statistic changes;
+# the only difference is WHICH PATIENTS' rows it is computed over.
+#
+# Caveat to report, not hide: the real filter here is `top_n by abs_diff`, not
+# significance -- with occurrences as the unit, N is huge and nearly every
+# pattern separates. See STATUS.md section 6 item 1. Write it up as "the 50
+# largest weight differences among patterns passing FDR".
+discovery:
+  alpha: 0.05
+  fdr_alpha: 0.05
+  use_fdr: true
+  min_weight: 0.001
+  top_n: 50
+  rank_column: abs_diff
+  pos_label: stroke
+  neg_label: no_stroke
+
+matching:
+  min_matched: 10            # hard gate: fewer patterns survive the ALL matrix
+                             # intersection than this -> exit non-zero rather
+                             # than train a static model with empty columns.
+
+features:
+  use_patterns: true
+  n_patterns: 50
+  # P3 OFF by default. __event_count counts rows in the SLIM STATIC export and
+  # is 0 for 70-76% of a matrix-derived cohort, which makes K_smooth 0 and
+  # divides every pattern column by zero (STATUS.md 5g). Turn it on ONLY
+  # together with --p3-event-counts from p3_denominator.py.
+  rate_normalize: false
+
+# --- The patient split ----------------------------------------------------
+split:
+  test_size: 0.30            # 30% final test set, held out until the end
+  random_state: 42           # patients, never rows
+
+prediction:
+  n_folds: 5                 # 5 folds over the 70% -> 56% train / 14% val
+
+# Identical to ../config.yaml so the two designs' models are comparable.
+xgb_params:
+  n_estimators: 100
+  max_depth: 4
+  learning_rate: 0.05
+  min_child_weight: 20
+  gamma: 0.5
+  subsample: 0.8
+  colsample_bytree: 0.5
+  reg_alpha: 1.0
+  reg_lambda: 5.0
+  early_stopping_rounds: 20
+
+# --- Inherited from ../config.yaml, needed by the imported code -----------
+target_event: Ischemic_Stroke   # ConceptName of the label in raw_patient_data.csv
+target_label: Stroke
+results_prefix: ''
+karmalego:
+  domain_name: AF_KL_Stroke
+
+# `cutoff` and `window` are unused by this experiment -- there is no cutoff and
+# no window plan, just the one window built from single_window above. They are
+# left here only because ../common.py's DEFAULT_CFG carries them.
+
+# --- run_all_steps.py: everything else that changes between experiments ----
+# Paths are relative to the experiment folder (exp_single_window_strict_k7y3\),
+# except raw_data_dir, which the miner reads relative to pipline3\.
+# Copy this file for a new experiment and give it a new name.
+run_all:
+  name: k7y3_rerun                  # runs\<name>\, output\<name>, output\<name>_static
+  mining_dir: mining                # holds <KS>-<KE>_ALL_patterns and the YES/NO legs
+  # reuse_all_from: mining          # optional: copy the ALL results.csv from here
+  raw_data_dir: data
+  static_data_dir: ..\..\data_full
+  model_flags: [--alive-at-prediction-start, --chronic-persistent, --add-prior-stroke-feature]
+  workers: 4
+  keep_abstractions: true

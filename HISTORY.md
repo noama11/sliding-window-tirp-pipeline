@@ -316,6 +316,20 @@ NOAC    patients with NO record at all: 2,327 of 5,000 (46.5%) -> all coded On_T
 
 ## D. Session history
 
+**2026-12-21 — one command for the STRICT workflow (`run_all_steps.py`).**
+Rebuilt the room sequence from the 12-14 → 12-19 transcript. STATUS §5k was
+accurate except for the 12-05 death, which was RAM, not a closed window. Wrote
+`scripts/run_all_steps.py`: it calls the unchanged scripts as subprocesses with
+paths taken from its own location (no drive letters), checks each step (exit
+code, end line, files, manifest digest = list digest), writes a `.done` marker,
+and on a rerun skips finished steps and passes `--resume` only to the cut mining
+job. `workspace\run_data\{ALL,YES,NO}` is shared by every mining job, which is
+why `--resume` must never go to any other job. A lock in `workspace\` blocks a
+second run. Host-tested on the fixture with `fake_miner_cli.py`, including a hard
+`taskkill /T` mid-fold and a failed miner. Two bugs found and fixed: the lock
+could not be deleted while open (Windows), and the config was compared as raw
+text (now as parsed YAML, so comments may change). Not yet in the room.
+
 **2026-12-14 → 2026-12-19 — STRICT experiment steps 2–4 run in the room.** Patient
 lists written (54,246 patients, 4,076 stroke; dev 37,972 / test 16,274). YES/NO
 mining for the 6 lists took three tries: try 1 died on 12-14 a minute after start,

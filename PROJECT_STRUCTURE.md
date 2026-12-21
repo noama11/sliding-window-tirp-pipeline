@@ -162,6 +162,10 @@ Room steps: its `README.md`.
 | `scripts/run_single_window_strict.py` | Copy of `try-single-window/run_single_window.py` plus `--write-splits` (patient lists + `mining_commands.txt`) and a LEAK GUARD on each fold's manifest. |
 | `scripts/config_single.yaml` | Unchanged copy of the `try-single-window/` config. |
 | `scripts/fake_subset_mining.py` | **Host only.** Fakes the 6 per-fold mining runs on the synthetic fixture. |
+| `scripts/run_all_steps.py` | One command for all 5 steps (ALL mining, lists, YES/NO mining, 2 models, compare); checks each step, writes `runs/<name>/state/*.done`, resumes on rerun. |
+| `scripts/config_k7y3.yaml` | `config_single.yaml` + a `run_all:` section (name, mining dir, data dirs, model flags): the one file to change per experiment. |
+| `scripts/fake_miner_cli.py` | **Host only.** Stands in for `run_subset_mining.py` when testing `run_all_steps.py`; can fail or sleep at a tag. |
+| `runs/<name>/` | Room-only, written by `run_all_steps.py`: `config_used.yaml`, `state/`, `logs/`, `splits/`, `progress.log`. |
 | `mining/` | Room-only: ALL matrix, `splits_2013-2020_y3/` (6 patient lists), 12 per-fold YES/NO legs. |
 | `scripts/run_yesno.bat` | Room-only: the 6 YES/NO mining commands from `mining_commands.txt`, rewritten to UNC paths by a python one-liner (GUIDE step 3). |
 | `*.log` (experiment root) | Room-only run logs: `mining_all_2`, `splits`, `mining_yesno` (dead try), `mining_yesno_2`, `mining_yesno_3`, `model_patterns`, `model_static`, `compare`. Which command made which: `STATUS.md` §5k. |

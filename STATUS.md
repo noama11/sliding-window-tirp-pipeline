@@ -44,8 +44,19 @@ Details: `exp_single_window_strict_k7y3/README.md`.
       `python ..\..\try-tirp-prediction\compare_runs.py --runs ..\output\strict_k7y3_static ..\output\strict_k7y3`
 - [x] Send Claude `..\output\strict_k7y3\RESULTS.txt` and the compare output *(done 2026-12-19)*
 
-**Room state, 2026-12-12:** ALL mining finished with the batched version (see
-TODO). patient lists written 2026-12-14; **6 YES/NO mining runs DONE 2026-12-19; 4a 0.7639 / 4b 0.7621 done; NEXT: 4c compare_runs.py** → model + `--no-patterns` → `compare_runs.py`.
+**Room state, 2026-12-19:** all 5 STRICT steps done (see §5k).
+
+### TODO — one-command driver `run_all_steps.py` (built + host-tested 2026-12-21)
+
+All 5 steps in one resumable command; only the config changes between experiments.
+How to use it: `exp_single_window_strict_k7y3/GUIDE.md`, section "ONE COMMAND".
+
+- [x] Built `scripts/run_all_steps.py` (305 lines, CRLF sha256 `E868F8DF39E8`) and `scripts/config_k7y3.yaml` (config_single.yaml + `run_all:`) *(2026-12-21)*
+- [x] Host test on the fixture with `fake_miner_cli.py`: full run; hard-killed run resumes (only the cut tag gets `--resume`); failed miner; foreign manifest; changed config; existing output folder; live and stale lock *(2026-12-21)*
+- [ ] Paste `run_all_steps.py` into the room in 3 parts (lines 1–126, 127–252, 253–end); `Get-FileHash` starts `E868F8DF39E8`
+- [ ] Make `config_k7y3.yaml` in the room: `copy config_single.yaml config_k7y3.yaml`, then paste the `run_all:` section at its end
+- [ ] `python run_all_steps.py --config config_k7y3.yaml --dry-run`
+- [ ] Acceptance run (name `k7y3_rerun`): steps 1 and 3 must SKIP (found on disk), 2/4a/4b/5 rerun (~3 h); expect 0.7639 / 0.7621 / +0.0018
 
 Still open, cutoff design: CI done 2026-12-19 (+0.0064 [+0.0033, +0.0096]); next run B (§1).
 
@@ -1025,7 +1036,7 @@ static model in the STRICT design.** A null result on a clean, leak-free cohort.
 
 1. **Drive letters change.** `pushd` gives a new letter each time (V:, Y:, X:, W:, Z: seen) and `Z:` vanished after a reboot. `mining_commands.txt` had `V:` paths → rebuilt as `run_yesno.bat` with UNC paths. Saved commands must use `\\10.100.117.220\Projects$\...`.
 2. **`powershell -Command` and `python -c` started from a pushd drive do not resolve `..\`** (PowerShell looked in `C:\`). Use full UNC paths inside them (single quotes in PowerShell so `$` is not expanded).
-3. **Jobs died silently three times** (2026-12-05, 12-14, 12-18), always with no traceback. Probable cause: the job's CMD window/session ended. Keep that window open and only disconnect. The lowmem `--resume` saved the y3dev Mediator work.
+3. **Jobs died silently three times** (2026-12-05, 12-14, 12-18), always with no traceback. 12-05 (2nd ALL try) was most likely RAM in the Mediator (~45 GB needed, 32 GB on the PC), fixed by `lowmem_mining.py`; 12-14 and 12-18: probably the job's CMD window/session ended. Keep that window open and only disconnect. The lowmem `--resume` saved the y3dev Mediator work. Since 2026-12-21, `run_all_steps.py` makes the rerun one command.
 4. **One paste into the room carries ~6,000 characters.** Larger files go in parts of whole lines, then `Get-FileHash` against the host CRLF sha256.
 5. **2026-12-19 the user moved to a stronger room computer** (4 Mediator workers, 3.2 GB for the model). `tasklist` only sees the current computer.
 

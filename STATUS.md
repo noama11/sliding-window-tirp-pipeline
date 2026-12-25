@@ -18,7 +18,7 @@ Everything lives in ONE folder: `exp_single_window_strict_k7y3/`
 
 ### ORDER of the next room runs (agreed 2026-12-25)
 
-1. **Run B** — cutoff design, raw counts (§1 item 2), ~1 h, no mining. **Started 2026-12-25.**
+1. ~~**Run B**~~ — **DONE 2026-12-25: test AUC 0.7539** (§1 item 2). Left: the A/B/C compare with CIs, minutes.
 2. **Stroke check `k7y3_rerun`** — first use of `run_all_steps.py`, ~3 h, expect 0.7639 / 0.7621 / +0.0018.
 3. **Mortality `death_k7y3`** — `config_death.yaml`, ~17 h (TODO below).
 
@@ -61,7 +61,7 @@ How to use it: `exp_single_window_strict_k7y3/GUIDE.md`, section "ONE COMMAND".
 - [x] Host test on the fixture with `fake_miner_cli.py`: full run; hard-killed run resumes (only the cut tag gets `--resume`); failed miner; foreign manifest; changed config; existing output folder; live and stale lock *(2026-12-21)*
 - [x] 2026-12-25: added `strict_script:` and `miner_flags:` keys, `--stop-after N`, and step 2 copies the outcome-per-year / LABEL / PRIOR / COHORT count lines into `progress.log`. Now 326 lines, CRLF `E114FD90891A` (replaces `E868F8DF39E8`, never pasted)
 - [x] 2026-12-25: **resume bug fixed.** A fold killed before its data was ready could never resume: the shared workspace still held the previous fold, the miner refused it (`not this cohort ... Run again WITHOUT --resume`), and every rerun passed `--resume` again. Now that one message triggers a single retry without `--resume` (`RETRY` line in `progress.log`). Now 335 lines, CRLF `460B005F04DB` (replaces `E114FD90891A`, never pasted)
-- [x] 2026-12-25: re-tested in a Linux cloud container (Python 3.9, synthetic data): all fake-miner scenarios, plus the **real** miner end to end (600 patients, stroke and mortality). Killed at the start of ALL / of a fold / in the Mediator, then resumed: all 13 `results.csv` identical to an uninterrupted run. Not covered: Windows, the share, full-size RAM and run time
+- [x] 2026-12-25: re-tested in a Linux cloud container (Python 3.9, xgboost 2.0.3 - the room has 1.5.1 - synthetic data): all fake-miner scenarios, plus the **real** miner end to end (600 patients, stroke and mortality). Killed at the start of ALL / of a fold / in the Mediator, then resumed: all 13 `results.csv` identical to an uninterrupted run. Not covered: Windows, the share, full-size RAM and run time
 - [ ] Paste `run_all_steps.py` into the room in 3 parts (lines 1–121, 122–242, 243–end); `Get-FileHash` starts `460B005F04DB`
 - [ ] Make `config_k7y3.yaml` in the room: `copy config_single.yaml config_k7y3.yaml`, then paste the `run_all:` section at its end
 - [ ] `python run_all_steps.py --config config_k7y3.yaml --dry-run`
@@ -89,7 +89,7 @@ Two things are not config-only, both handled:
 - [ ] `python run_all_steps.py --config config_death.yaml --dry-run`
 - [ ] Full run, name `death_k7y3` (~4.5 + 0.5 + 9 + 3 h ≈ 17 h); `--stop-after 2` first if the death counts look doubtful
 
-Still open, cutoff design: CI done 2026-12-19 (+0.0064 [+0.0033, +0.0096]); run B started 2026-12-25 (§1).
+Still open, cutoff design: CI done 2026-12-19 (+0.0064 [+0.0033, +0.0096]); run B done 2026-12-25, 0.7539; compare A/B/C is next (§1).
 
 ---
 
@@ -107,7 +107,7 @@ Still open, cutoff design: CI done 2026-12-19 (+0.0064 [+0.0033, +0.0096]); run 
 | `--no-patterns` control      | **done** — run A, 0.7483 (§5i)                  |
 | Single-window STRICT design  | **DONE 2026-12-19** — +0.0018 AUC from patterns, 95% CI [−0.0030, +0.0065], p=0.48: **null result** (§5k) |
 
-**Cutoff design: CI done 2026-12-19 (+0.0064 is real). Left: run B.**
+**Cutoff design: CI done 2026-12-19 (+0.0064 is real). Run B done 2026-12-25 (0.7539). Left: compare A/B/C.**
 
 ### ~~1. Put a confidence interval on +0.0064~~ — **DONE 2026-12-19**
 
@@ -139,13 +139,25 @@ and halve the interval. Full reasoning in §5i.
 outcomes are written up in advance in §5i so neither can be rationalised after the
 fact.
 
-### 2. Run B — static + raw pattern counts  **<- NEXT**
+### 2. Run B — static + raw pattern counts — **DONE 2026-12-25; compare A/B/C <- NEXT**
+
+**Result (`pipline3\try-tirp-prediction\run_B.log`, `output\run_B_rawcounts\`):**
+test AUC **0.7539**, CV val 0.7529 ± 0.0041 (folds 0.7550 / 0.7556 / 0.7567 / 0.7472 /
+0.7501), Brier 0.1905, CHA2DS2-VASc 0.7010. Same rows as A and C: train 261,454 / 55,377
+patients, test 65,163 / 13,841 patients, 2,661 positive. 17 static + 50 pattern features.
+B − A = +0.0056, B − C = −0.0008: **point differences, no CI yet.** Pattern SHAP 0.296 of
+1.392 (21%; run C 23%). In the room's `config_B.yaml` the setting is on line 64, not 70.
+
+**Seen in the log:** the room has **xgboost 1.5.1**, which warns that
+`early_stopping_rounds` "might not be used". It is passed to the constructor, which 1.5.1
+does not support, so early stopping is most likely inactive in the room (all 100 trees
+used). Same code for every run in the room, so A/B/C stay comparable. Not changed.
 
 **2026-12-19 plan, no shared-file edit:** in `pipline3\try-tirp-prediction\`, make
 `config_B.yaml` = `config.yaml` with `rate_normalize: false` (python one-liner with the
 UNC path; expect `OK`, then `findstr` shows line 70 `false`), then
 `python predict_with_patterns.py --config config_B.yaml --data-dir ..\..\data_full --cohort-from-matrix --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature --out-dir output\run_B_rawcounts > run_B.log 2>&1`.
-**Started in the room 2026-12-25** (reported by the user; no result yet).
+Ran 2026-12-25, exactly this command.
 
 *Original plan:* set `rate_normalize: false` in `config.yaml` first:
 
@@ -174,7 +186,7 @@ same window* — utilisation, not physiology. That is the confound P3 divides ou
 | CHA2DS2-VASc | model-free | 0.7010 | −0.0473 |
 | **A** static only | 17 | **0.7483** | — |
 | **C** + P3-normalised TIRPs | 67 | **0.7547** | **+0.0064** [+0.0033, +0.0096], p=0.0005 |
-| B + raw pattern counts | 67 | not run | — |
+| **B** + raw pattern counts | 67 | **0.7539** | +0.0056, CI not computed yet |
 
 ---
 

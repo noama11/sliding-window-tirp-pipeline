@@ -29,7 +29,7 @@ pushd "\\10.100.117.220\Projects$\R10-Headquarters\R10-AF\Noam\prediction_model\
 
 ## ONE COMMAND - all 5 steps (`run_all_steps.py`, built 2026-12-21, not yet in the room)
 
-**WE ARE HERE:** run B (cutoff design, `../STATUS.md` §1) is running in the room since 2026-12-25. Then: paste `run_all_steps.py` into the room (3 parts), make the config, dry run.
+**WE ARE HERE:** run B is done (2026-12-25, 0.7539). Next: compare runs A/B/C (`../STATUS.md` §1 item 2), minutes. Then: paste `run_all_steps.py` into the room (3 parts), make the config, dry run.
 
 **Command** (from `scripts\`, in a window you keep open):
 ```cmd

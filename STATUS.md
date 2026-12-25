@@ -18,7 +18,7 @@ Everything lives in ONE folder: `exp_single_window_strict_k7y3/`
 
 ### ORDER of the next room runs (agreed 2026-12-25)
 
-1. **Run B** — cutoff design, raw counts (§1 item 2), ~1 h, no mining.
+1. **Run B** — cutoff design, raw counts (§1 item 2), ~1 h, no mining. **Started 2026-12-25.**
 2. **Stroke check `k7y3_rerun`** — first use of `run_all_steps.py`, ~3 h, expect 0.7639 / 0.7621 / +0.0018.
 3. **Mortality `death_k7y3`** — `config_death.yaml`, ~17 h (TODO below).
 
@@ -60,7 +60,9 @@ How to use it: `exp_single_window_strict_k7y3/GUIDE.md`, section "ONE COMMAND".
 - [x] Built `scripts/run_all_steps.py` (305 lines, CRLF sha256 `E868F8DF39E8`) and `scripts/config_k7y3.yaml` (config_single.yaml + `run_all:`) *(2026-12-21)*
 - [x] Host test on the fixture with `fake_miner_cli.py`: full run; hard-killed run resumes (only the cut tag gets `--resume`); failed miner; foreign manifest; changed config; existing output folder; live and stale lock *(2026-12-21)*
 - [x] 2026-12-25: added `strict_script:` and `miner_flags:` keys, `--stop-after N`, and step 2 copies the outcome-per-year / LABEL / PRIOR / COHORT count lines into `progress.log`. Now 326 lines, CRLF `E114FD90891A` (replaces `E868F8DF39E8`, never pasted)
-- [ ] Paste `run_all_steps.py` into the room in 3 parts (lines 1–125, 126–244, 245–end); `Get-FileHash` starts `E114FD90891A`
+- [x] 2026-12-25: **resume bug fixed.** A fold killed before its data was ready could never resume: the shared workspace still held the previous fold, the miner refused it (`not this cohort ... Run again WITHOUT --resume`), and every rerun passed `--resume` again. Now that one message triggers a single retry without `--resume` (`RETRY` line in `progress.log`). Now 335 lines, CRLF `460B005F04DB` (replaces `E114FD90891A`, never pasted)
+- [x] 2026-12-25: re-tested in a Linux cloud container (Python 3.9, synthetic data): all fake-miner scenarios, plus the **real** miner end to end (600 patients, stroke and mortality). Killed at the start of ALL / of a fold / in the Mediator, then resumed: all 13 `results.csv` identical to an uninterrupted run. Not covered: Windows, the share, full-size RAM and run time
+- [ ] Paste `run_all_steps.py` into the room in 3 parts (lines 1–121, 122–242, 243–end); `Get-FileHash` starts `460B005F04DB`
 - [ ] Make `config_k7y3.yaml` in the room: `copy config_single.yaml config_k7y3.yaml`, then paste the `run_all:` section at its end
 - [ ] `python run_all_steps.py --config config_k7y3.yaml --dry-run`
 - [ ] Acceptance run (name `k7y3_rerun`): steps 1 and 3 must SKIP (found on disk), 2/4a/4b/5 rerun (~3 h); expect 0.7639 / 0.7621 / +0.0018
@@ -87,7 +89,7 @@ Two things are not config-only, both handled:
 - [ ] `python run_all_steps.py --config config_death.yaml --dry-run`
 - [ ] Full run, name `death_k7y3` (~4.5 + 0.5 + 9 + 3 h ≈ 17 h); `--stop-after 2` first if the death counts look doubtful
 
-Still open, cutoff design: CI done 2026-12-19 (+0.0064 [+0.0033, +0.0096]); next run B (§1).
+Still open, cutoff design: CI done 2026-12-19 (+0.0064 [+0.0033, +0.0096]); run B started 2026-12-25 (§1).
 
 ---
 
@@ -143,7 +145,7 @@ fact.
 `config_B.yaml` = `config.yaml` with `rate_normalize: false` (python one-liner with the
 UNC path; expect `OK`, then `findstr` shows line 70 `false`), then
 `python predict_with_patterns.py --config config_B.yaml --data-dir ..\..\data_full --cohort-from-matrix --alive-at-prediction-start --chronic-persistent --add-prior-stroke-feature --out-dir output\run_B_rawcounts > run_B.log 2>&1`.
-Not yet run as of 2026-12-21.
+**Started in the room 2026-12-25** (reported by the user; no result yet).
 
 *Original plan:* set `rate_normalize: false` in `config.yaml` first:
 

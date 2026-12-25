@@ -316,6 +316,14 @@ NOAC    patients with NO record at all: 2,327 of 5,000 (46.5%) -> all coded On_T
 
 ## D. Session history
 
+**2026-12-25 — resume bug in `run_all_steps.py` found and fixed.** Repeated the
+host test in a cloud container and added the real miner on synthetic labs, which
+`fake_miner_cli.py` cannot replace: it has no shared workspace. A fold killed
+before its data prep left the previous fold's data in `workspace\run_data`, and
+every rerun with `--resume` was refused. The driver now retries once without
+`--resume` on that message only. Resumed output is identical to an uninterrupted
+run (13/13 `results.csv`, stroke and mortality). Run B started in the room.
+
 **2026-12-25 — mortality in the STRICT design (`config_death.yaml`).** Same window
 and flags, outcome `Date_Ptira` 2020–22. Two non-config parts found: the
 prior-stroke feature is read from `target_event` (host test: 0 prior strokes with

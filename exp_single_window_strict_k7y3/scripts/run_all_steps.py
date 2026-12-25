@@ -15,6 +15,7 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXP = os.path.dirname(HERE)
 LOCK = os.path.join(EXP, '..', 'workspace', 'run_all.lock')
+STALE = 'Run again WITHOUT --resume'      # lowmem_mining.py: prepared data of another job
 
 
 def sha(text):
@@ -88,8 +89,20 @@ class Run(object):
             n += 1
         return base + ('_%d' % n if n > 1 else '') + '.log'
 
-    def call(self, step, args):
-        """Run one script to its own log. Returns (exit code, log text, start time)."""
+    def mine(self, step, args):
+        """Run a mining job; --resume if it was started before. If it was cut before
+        its own data was ready, the shared workspace still holds the previous job's
+        patients: the miner refuses them, so run once more without --resume."""
+        if os.path.exists(self.st(step, 'started')):
+            text, _t = self.call(step, args + ['--resume'], STALE)
+            if STALE not in text:
+                return text
+            self.log('RETRY %s without --resume: it was cut before its data was ready' % step)
+        return self.call(step, args)[0]
+
+    def call(self, step, args, allow=None):
+        """Run one script to its own log. Returns (log text, start time). A failure
+        stops the run, unless the log holds the text `allow`."""
         path, t0 = self.logfile(step), time.time()
         self.log('START %s -> %s' % (step, os.path.relpath(path, self.dir)))
         self.mark(step, 'started', {'log': path, 'time': t0})
@@ -102,7 +115,7 @@ class Run(object):
             text = f.read()
         self.log('%s %s exit %d (%.0f min)' % ('END ' if rc == 0 else 'FAIL', step, rc,
                                               (time.time() - t0) / 60))
-        if rc != 0:
+        if rc != 0 and not (allow and allow in text):
             self.stop('%s failed. Read %s' % (step, path))
         return text, t0
 
@@ -175,9 +188,7 @@ def step1(R):
     args = [R.miner, '--data-dir', R.raw, '--k', str(R.k), '--y', str(R.y),
             '--start-year', str(R.start), '--cohort', 'all', '--results-dir', R.mining,
             '--workers', R.workers] + (['--keep-abstractions'] if R.keep_abs else []) + R.mflags
-    if os.path.exists(R.st('1_all', 'started')):
-        args.append('--resume')
-    text, _t = R.call('1_all', args)
+    text = R.mine('1_all', args)
     R.need('ALL DONE' in text and csv_ok(res), '1_all', 'no ALL DONE or no %s' % res)
     R.mark('1_all', 'done')
     R.log('DONE  1_all')
@@ -222,9 +233,7 @@ def step3(R, saved):
         args = [R.miner, '--data-dir', R.raw, '--k', str(R.k), '--y', str(R.y),
                 '--start-year', str(R.start), '--patients', os.path.join(R.splits, t + '.txt'),
                 '--tag', t, '--results-dir', R.mining, '--workers', R.workers] + R.mflags
-        if os.path.exists(R.st(s, 'started')):
-            args.append('--resume')
-        text, _t = R.call(s, args)
+        text = R.mine(s, args)
         R.need('ALL DONE' in text and leg_state(R, t, saved[t]) == 'done', s,
                'no ALL DONE, or a leg/manifest is missing')
         R.mark(s, 'done')

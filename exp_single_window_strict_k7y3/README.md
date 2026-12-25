@@ -94,6 +94,9 @@ Copy this folder to a new name (e.g. `exp_single_window_strict_k5y1`), delete it
 | `scripts\fake_subset_mining.py` | **no** — host test only |
 | `scripts\run_all_steps.py` | yes - the one-command driver for steps 1-5 |
 | `scripts\config_k7y3.yaml` | yes - built in the room from `config_single.yaml` + the `run_all:` section |
+| `scripts\make_outcome_script.py` | yes - run once, writes the next file |
+| `scripts\run_single_window_outcome.py` | yes - made in the room by `make_outcome_script.py`, not pasted |
+| `scripts\config_death.yaml` | yes - mortality run, pasted whole |
 | `scripts\fake_miner_cli.py` | **no** — host test of `run_all_steps.py` only |
 | `README.md` | optional |
 

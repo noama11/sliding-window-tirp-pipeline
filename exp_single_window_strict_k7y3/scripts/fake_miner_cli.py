@@ -21,7 +21,7 @@ import pandas as pd
 
 def main():
     ap = argparse.ArgumentParser()
-    for a in ('--data-dir', '--patients', '--tag', '--results-dir', '--cohort'):
+    for a in ('--data-dir', '--patients', '--tag', '--results-dir', '--cohort', '--label'):
         ap.add_argument(a)
     for a in ('--k', '--y', '--start-year', '--workers'):
         ap.add_argument(a, type=int)
@@ -30,14 +30,15 @@ def main():
     a = ap.parse_args()
     src, win = os.environ['FAKE_SRC'], '%d-%d' % (a.start_year, a.start_year + a.k)
     tag = a.tag or 'ALL'
-    print('FAKE miner: %s resume=%s' % (tag, a.resume), flush=True)
+    pre = 'MORTALITY_' if a.label == 'mortality' else ''
+    print('FAKE miner: %s resume=%s label=%s' % (tag, a.resume, a.label), flush=True)
 
-    def leg_dir(root, leg, t=''):
-        return os.path.join(root, '%s_%s%s_patterns' % (win, t + '_' if t else '', leg),
+    def leg_dir(root, leg, t='', p=''):
+        return os.path.join(root, '%s_%s%s%s_patterns' % (win, p, t + '_' if t else '', leg),
                             'AF_KL_Stroke', 'genreic')
 
     def write(leg, df, man=None):
-        d = leg_dir(a.results_dir, leg, a.tag or '')
+        d = leg_dir(a.results_dir, leg, a.tag or '', pre)
         os.makedirs(d, exist_ok=True)
         df.to_csv(os.path.join(d, 'results.csv'), index=False)
         if man:

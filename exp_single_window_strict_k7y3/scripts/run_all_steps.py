@@ -1,6 +1,6 @@
 """Run the STRICT experiment's 5 steps with ONE command; rerun it to resume.
 
-  python run_all_steps.py --config config_k7y3.yaml [--dry-run | --status]
+  python run_all_steps.py --config config_k7y3.yaml [--dry-run | --status | --stop-after N]
 
 1 ALL mining  2 patient lists  3 YES/NO mining per list  4a/4b model with and
 without patterns  5 compare. Each step starts only if the one before passed its
@@ -46,6 +46,7 @@ class Run(object):
         self.workers = str(r.get('workers', 4))
         self.keep_abs = bool(r.get('keep_abstractions', True))
         self.miner = os.path.join(HERE, r.get('miner', 'run_subset_mining.py'))
+        self.mflags = [str(x) for x in (r.get('miner_flags') or [])]   # e.g. [--label, mortality]
         self.prefix = c.get('results_prefix', '') or ''
         self.domain = c.get('karmalego', {}).get('domain_name', 'AF_KL_Stroke')
         self.win = '%d-%d' % (self.start, self.start + self.k)
@@ -56,7 +57,7 @@ class Run(object):
         self.splits = os.path.join(self.dir, 'splits')
         self.out_p = os.path.join(EXP, 'output', self.name)
         self.out_s = os.path.join(EXP, 'output', self.name + '_static')
-        self.strict = os.path.join(HERE, 'run_single_window_strict.py')
+        self.strict = os.path.join(HERE, r.get('strict_script', 'run_single_window_strict.py'))
         self.compare = os.path.join(EXP, '..', 'try-tirp-prediction', 'compare_runs.py')
 
     def leg(self, leg, tag=''):
@@ -173,7 +174,7 @@ def step1(R):
         return R.log('DONE  1_all copied from %s' % src)
     args = [R.miner, '--data-dir', R.raw, '--k', str(R.k), '--y', str(R.y),
             '--start-year', str(R.start), '--cohort', 'all', '--results-dir', R.mining,
-            '--workers', R.workers] + (['--keep-abstractions'] if R.keep_abs else [])
+            '--workers', R.workers] + (['--keep-abstractions'] if R.keep_abs else []) + R.mflags
     if os.path.exists(R.st('1_all', 'started')):
         args.append('--resume')
     text, _t = R.call('1_all', args)
@@ -196,6 +197,12 @@ def step2(R):
                                    '--data-dir', R.static, '--results-dir', R.mining,
                                    '--splits-dir', R.splits] + R.flags)
     R.need('is in NO list' in text, '2_splits', 'no "is in NO list" line')
+    lines = text.splitlines()
+    for i, ln in enumerate(lines):            # counts only: outcome per year, cohort
+        if 'per year' in ln and i + 1 < len(lines):
+            R.log('      ' + ln.strip() + ' ' + lines[i + 1].strip())
+        elif ln.strip().startswith(('LABEL', 'COHORT', 'PRIOR')):
+            R.log('      ' + ln.strip())
     saved = {}
     for t, p in lists.items():
         R.need(os.path.exists(p) and list_digest(p)[1] > 0, '2_splits', '%s missing/empty' % p)
@@ -214,7 +221,7 @@ def step3(R, saved):
             continue
         args = [R.miner, '--data-dir', R.raw, '--k', str(R.k), '--y', str(R.y),
                 '--start-year', str(R.start), '--patients', os.path.join(R.splits, t + '.txt'),
-                '--tag', t, '--results-dir', R.mining, '--workers', R.workers]
+                '--tag', t, '--results-dir', R.mining, '--workers', R.workers] + R.mflags
         if os.path.exists(R.st(s, 'started')):
             args.append('--resume')
         text, _t = R.call(s, args)
@@ -261,6 +268,8 @@ def main():
     ap.add_argument('--config', required=True)
     ap.add_argument('--dry-run', action='store_true', help='checks only, runs nothing')
     ap.add_argument('--status', action='store_true', help='print the step markers')
+    ap.add_argument('--stop-after', choices=['1', '2', '3', '4'],
+                    help='pause after this step; rerun without it to go on')
     a = ap.parse_args()
     R = Run(os.path.abspath(a.config))
     if a.status:
@@ -285,11 +294,23 @@ def main():
         return R.log('DRY RUN: checks passed, nothing ran.')
     lock(R)
     try:
+        def paused(n):
+            if a.stop_after == n:
+                R.log('PAUSE after step %s (--stop-after). Run again without it to go on.' % n)
+                return True
         step1(R)
+        if paused('1'):
+            return
         saved = step2(R)
+        if paused('2'):
+            return
         step3(R, saved)
+        if paused('3'):
+            return
         step4(R, '4a_patterns', R.out_p, [])
         step4(R, '4b_static', R.out_s, ['--no-patterns'])
+        if paused('4'):
+            return
         step5(R)
     finally:
         try:

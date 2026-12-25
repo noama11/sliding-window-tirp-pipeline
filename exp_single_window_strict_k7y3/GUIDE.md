@@ -40,7 +40,16 @@ python run_all_steps.py --config config_k7y3.yaml
   print `SKIP`; the cut mining job continues with `--resume`.
 - **New experiment:** copy the config, change `single_window:` (k, y, start_year) and
   `run_all:` (a NEW `name`, and a new `mining_dir` if the patient lists change). Same command.
-- `--dry-run` checks the files and prints the plan; `--status` lists the finished steps.
+- `--dry-run` checks the files and prints the plan; `--status` lists the finished steps;
+  `--stop-after 2` pauses after the patient lists (rerun without it to go on).
+
+**Mortality instead of stroke** (built 2026-12-25, not yet in the room):
+1. Paste `make_outcome_script.py`, run `python make_outcome_script.py`: it must print
+   `sha256 7C7600E3EA8A` (writes `run_single_window_outcome.py`).
+2. Paste `config_death.yaml` whole.
+3. `python run_all_steps.py --config config_death.yaml --stop-after 2`, check the
+   `Date_Ptira per year` line in `..\runs\death_k7y3\progress.log`, then the same command
+   without `--stop-after`. ALL is mined again (mortality concepts), ~17 h in all.
 
 **See progress** (second window):
 ```cmd

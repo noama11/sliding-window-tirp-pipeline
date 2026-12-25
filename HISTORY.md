@@ -316,6 +316,18 @@ NOAC    patients with NO record at all: 2,327 of 5,000 (46.5%) -> all coded On_T
 
 ## D. Session history
 
+**2026-12-25 — mortality in the STRICT design (`config_death.yaml`).** Same window
+and flags, outcome `Date_Ptira` 2020–22. Two non-config parts found: the
+prior-stroke feature is read from `target_event` (host test: 0 prior strokes with
+death as target, 218 after the fix), so `make_outcome_script.py` writes the copy
+`run_single_window_outcome.py` with that one block reading `prior_event`; the
+stroke config through it gives byte-identical predictions. And the miner labels
+YES itself from `raw_events.csv` with config.json's `EVENT_CONCEPT`, so it needs
+`--label mortality`, which also switches to the 27 mortality concepts and
+`MORTALITY_` folders: ALL must be mined again. `run_all_steps.py` got
+`strict_script`, `miner_flags`, `--stop-after`. Host-tested end to end on the
+fixture with added 2020–22 deaths. Not yet in the room.
+
 **2026-12-21 — one command for the STRICT workflow (`run_all_steps.py`).**
 Rebuilt the room sequence from the 12-14 → 12-19 transcript. STATUS §5k was
 accurate except for the 12-05 death, which was RAM, not a closed window. Wrote

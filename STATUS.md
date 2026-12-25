@@ -3,7 +3,7 @@
 **Read this first.** Living state file for the whole effort. Update it at the end
 of any session that changes state — see [Update protocol](#update-protocol).
 
-Last updated: **2026-12-19**
+Last updated: **2026-12-25** (mortality variant built, see the TODO below)
 Phase: **TWO DESIGNS.** (1) The cutoff design: static-only **0.7483**,
 +patterns **0.7547**, CHA2DS2-VASc **0.7010** — the static model carries 88% of
 the lift, the 50 TIRPs add **+0.0064, 95% CI [+0.0033, +0.0096]** (§5h run C, §5i run A; CI 2026-12-19).
@@ -15,6 +15,12 @@ static 0.7621, +patterns 0.7639, delta **+0.0018, 95% CI [−0.0030, +0.0065] �
 (leak found 2026-11-21; that folder is kept but must not be used for results).
 Everything lives in ONE folder: `exp_single_window_strict_k7y3/`
 (room: `pipline3\exp_single_window_strict_k7y3\`), README there has the steps.
+
+### ORDER of the next room runs (agreed 2026-12-25)
+
+1. **Run B** — cutoff design, raw counts (§1 item 2), ~1 h, no mining.
+2. **Stroke check `k7y3_rerun`** — first use of `run_all_steps.py`, ~3 h, expect 0.7639 / 0.7621 / +0.0018.
+3. **Mortality `death_k7y3`** — `config_death.yaml`, ~17 h (TODO below).
 
 ### TODO — single-window STRICT experiment (room)
 
@@ -53,10 +59,33 @@ How to use it: `exp_single_window_strict_k7y3/GUIDE.md`, section "ONE COMMAND".
 
 - [x] Built `scripts/run_all_steps.py` (305 lines, CRLF sha256 `E868F8DF39E8`) and `scripts/config_k7y3.yaml` (config_single.yaml + `run_all:`) *(2026-12-21)*
 - [x] Host test on the fixture with `fake_miner_cli.py`: full run; hard-killed run resumes (only the cut tag gets `--resume`); failed miner; foreign manifest; changed config; existing output folder; live and stale lock *(2026-12-21)*
-- [ ] Paste `run_all_steps.py` into the room in 3 parts (lines 1–126, 127–252, 253–end); `Get-FileHash` starts `E868F8DF39E8`
+- [x] 2026-12-25: added `strict_script:` and `miner_flags:` keys, `--stop-after N`, and step 2 copies the outcome-per-year / LABEL / PRIOR / COHORT count lines into `progress.log`. Now 326 lines, CRLF `E114FD90891A` (replaces `E868F8DF39E8`, never pasted)
+- [ ] Paste `run_all_steps.py` into the room in 3 parts (lines 1–125, 126–244, 245–end); `Get-FileHash` starts `E114FD90891A`
 - [ ] Make `config_k7y3.yaml` in the room: `copy config_single.yaml config_k7y3.yaml`, then paste the `run_all:` section at its end
 - [ ] `python run_all_steps.py --config config_k7y3.yaml --dry-run`
 - [ ] Acceptance run (name `k7y3_rerun`): steps 1 and 3 must SKIP (found on disk), 2/4a/4b/5 rerun (~3 h); expect 0.7639 / 0.7621 / +0.0018
+
+### TODO — MORTALITY, same STRICT design (built + host-tested 2026-12-25)
+
+Same k=7/y=3/2013 window, folds, flags; outcome = `Date_Ptira` in 2020–22.
+Two things are not config-only, both handled:
+1. **The prior-stroke feature** is read from `target_event` in
+   `run_single_window_strict.py:815`. With death as target it becomes "died before",
+   0 for everyone (host test: 0 vs 218). `make_outcome_script.py` writes the copy
+   `run_single_window_outcome.py` (one block changed: reads `prior_event`, default
+   `target_event`). Host: the stroke config through the copy gives byte-identical
+   `test_predictions.csv`.
+2. **The miner labels YES/NO itself** from `raw_events.csv` with config.json's
+   `EVENT_CONCEPT` (stroke). `miner_flags: [--label, mortality]` makes it
+   `Date_Ptira`, but that label also mines the **27 mortality concepts** (not the 68
+   stroke ones) into `MORTALITY_` folders, so **ALL is mined again** (~4.5 h?) in
+   `mining_death\`. The stroke ALL cannot be reused.
+
+- [ ] Room check first, no run: deaths per year in the static export and `Date_Ptira` present in `pipline3\data\raw_events.csv` (findstr)
+- [ ] Paste `make_outcome_script.py` (57 lines, 1 paste, CRLF `58B099B8B293`), run it: prints `sha256 7C7600E3EA8A`
+- [ ] Paste `config_death.yaml` whole (115 lines, 1 paste, CRLF `20DC7CFD4D60`)
+- [ ] `python run_all_steps.py --config config_death.yaml --dry-run`
+- [ ] Full run, name `death_k7y3` (~4.5 + 0.5 + 9 + 3 h ≈ 17 h); `--stop-after 2` first if the death counts look doubtful
 
 Still open, cutoff design: CI done 2026-12-19 (+0.0064 [+0.0033, +0.0096]); next run B (§1).
 

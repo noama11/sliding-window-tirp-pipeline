@@ -136,7 +136,9 @@ of them.
 | `output/audit/` | CSVs written by `audit.py` and `p3_denominator.py`, including `p3_event_counts.csv`. |
 | `output/run_A_static/` | Run A results — static features only. |
 | `output/run_C_normalised/` | Run C results — static + 50 P3-normalised patterns. |
-| `output/run_B_rawcounts/` | Run B results — static + raw pattern counts. *(not yet run)* |
+| `output/run_B_rawcounts/` | Run B results — static + raw pattern counts. *(started in the room 2026-12-25, no result yet)* |
+| `config_B.yaml` | Room-only. `config.yaml` with `rate_normalize: false`, for run B. |
+| `run_B.log` | Room-only. Log of run B. |
 
 Each run directory holds `RESULTS.txt` (the summary), `test_predictions.csv` (per-row
 predictions, read by `compare_runs.py`), `shap_features.csv`, `cv_metrics.csv` and

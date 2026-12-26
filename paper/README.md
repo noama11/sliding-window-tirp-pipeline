@@ -24,7 +24,7 @@ Only group numbers and plots of group numbers.
 | SHAP, strict design | **missing** (saved in the room) | `output\strict_k7y3\shap_features.csv`, `shap_components.csv`, plots |
 | The 50 patterns, and in how many folds each was chosen | **missing** (saved in the room) | `output\strict_k7y3\matched_patterns.csv`, `fold_pattern_stability.csv` |
 | Results of each fold | **missing** (saved in the room) | `output\strict_k7y3*\cv_metrics.csv` |
-| Check A: simple features vs patterns | have, preliminary (one control line open) | `RESULTS.md` 4 |
+| Check A: simple features vs patterns | have (development patients) | `RESULTS.md` 4 |
 | Check B: the months before a stroke | have, main rows | `RESULTS.md` 4; all rows in `runs\checks_ab\B_signals.csv` |
 | How often each lab and drug is recorded | **missing** (saved in the room) | `runs\checks_ab\coverage.csv` |
 | Table 1: patient characteristics, stroke vs no stroke | **not calculated yet** | from the static data |

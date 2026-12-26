@@ -56,10 +56,11 @@ Run B: patterns 0.296 of 1.392 (21%). Strict design: **not copied from the room 
 Ran 2026-12-26 16:42-16:59 (17 min), 122,828,108 raw rows. Development patients only, test set not opened.
 Screenshots: `inbox/2026-12-26_checks_AB_*.png`. Room: `runs\checks_ab\`.
 
-**Status: PRELIMINARY.** One control line is unexplained: the static model (seed 42) should equal the earlier
-run, but one prediction differs by up to 0.476061. Patients, labels and the patterns per fold are the same.
-Likely cause: a stroke during 31 December 2019 counts as a prior stroke here, but not in the earlier script.
-Not confirmed yet. The three models below use the same data, so their comparison is not affected by this cause.
+**Status: confirmed on the development patients; not yet on the test set.** The control line (static model against
+the earlier run) first showed a difference of 0.476061. Explained the same day in the room: fewer than 10 patients had a
+stroke during 31 December 2019, which counts as a prior stroke here but not in the earlier script (it stops at
+00:00 that day). Those patients differ by up to 0.476, all others by at most 0.038 (median 0.0012), and the AUC is
+0.7615 before and 0.7617 now (seed 42). The new rule is the correct one. No effect on the conclusions.
 
 ### A. Mean AUC over 5 folds, 5 seeds
 
@@ -119,3 +120,4 @@ change of +100.0 points: only a handful of patients can be judged in both years.
 | --- | --- | --- |
 | 2026-12-26 | Folder created; sections 1-3 filled from `STATUS.md` | here |
 | 2026-12-26 | Checks A + B, 3 screenshots | section 4 |
+| 2026-12-26 | Control line explained, 1 screenshot | section 4 |

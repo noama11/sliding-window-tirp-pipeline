@@ -39,6 +39,8 @@ Python 3.9.7, xgboost 1.5.1. The pandas, scikit-learn and shap versions are not 
 
 ## 6. Limitations to report
 Details: `../STATUS.md` 6.
+- In the main experiment (`RESULTS.md` 1) a stroke during 31 December 2019 is not counted as a prior stroke: fewer than
+  10 development patients, no visible effect on the AUC. Checks A + B count it.
 - The probabilities are not calibrated: do not quote the Brier score.
 - Precision, recall and F1 are optimistic: their cutoff was chosen on the test set.
 - Death during the prediction years is not handled as a competing risk.

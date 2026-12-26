@@ -3,7 +3,7 @@
 **Read this first.** Living state file for the whole effort. Update it at the end
 of any session that changes state — see [Update protocol](#update-protocol).
 
-Last updated: **2026-12-26** (checks A + B are RUNNING in the room; mortality comes after them)
+Last updated: **2026-12-26** (checks A + B DONE: simple features help, patterns do not; one control line still open)
 Phase: **TWO DESIGNS.** (1) The cutoff design: static-only **0.7483**,
 +patterns **0.7547**, CHA2DS2-VASc **0.7010** — the static model carries 88% of
 the lift, the 50 TIRPs add **+0.0064, 95% CI [+0.0033, +0.0096]** (§5h run C, §5i run A; CI 2026-12-19).
@@ -23,7 +23,7 @@ Everything lives in ONE folder: `exp_single_window_strict_k7y3/`
 | **Question A** | Do simple features (labs, BP, drug supply, stroke history) improve the static model, and do the patterns still add anything on top? |
 | **Question B** | What is different 0-3, 3-6 and 6-12 months before a first stroke, compared with matched patients? |
 | **Script** | `exp_single_window_strict_k7y3/scripts/run_checks_ab.py` (new); `make_fixture_ab.py` (new, host only, synthetic test data) |
-| **Status** | Tested on synthetic data, pasted and verified in the room, started 2026-12-26 16:42. **No real results yet** |
+| **Status** | **DONE 2026-12-26 16:42-16:59 (17 min), PRELIMINARY.** A: simple features **+0.0280 [+0.0221, +0.0334]** (0.7633 -> 0.7913), patterns on top **-0.0004 [-0.0016, +0.0009]**. B: 5 of 42 TIMING signals, strongest: 30+ days without blood thinner supply, OR 2.00 at 0-3 months. All numbers: `paper/RESULTS.md` 4. **OPEN: the SANITY line failed** (static model differs from the earlier run by up to 0.476061); likely the 31 December 2019 boundary, check in the room pending |
 | **How to run / resume / read** | `exp_single_window_strict_k7y3/GUIDE.md`, section "CHECKS A + B" |
 | **Rules** | Development patients only, test set stays closed. No new mining |
 
@@ -51,8 +51,9 @@ decided after the results. Command and reading guide: `exp_single_window_strict_
 - [x] Host test, Python 3.9 / xgboost 1.5.1, 6,000 synthetic patients, 4.7M raw rows: planted effects found (simple features, patterns, 3 TIMING signals) and none on the null bed; static model equals the earlier strict run (largest difference 0.000000) and the same patterns are chosen per fold; `kill -9` and rerun resumes; scrambling all test patients and all events from 2020 on leaves both results identical; wrong patient list, foreign patient in a leg and missing leg all stop it. Also runs on pandas 2.2.3 / xgboost 2.0.3. Not covered: Windows, the share, full-size RAM and run time
 - [x] Fixed during testing: a signal that no control has (infinite OR) was dropped; B took all early deaths but 70% of survivors (now 70% of both)
 - [x] Paste into the room in 8 parts *(done 2026-12-26; room hash `30F7EF268F4A` differs from the host by blank lines or trailing spaces only: the content check gives 797 non-blank lines and all 16 block codes equal to the host. First `Get-FileHash` failed for lack of a UNC path)*
-- [ ] **RUNNING since 2026-12-26 16:42** (version `2b24797c`, output `runs\checks_ab\`; all input files, legs and patient lists found). Rough guess 3-4 h, the trial replaces it with a measured estimate
-- [ ] Read A and B, decide what is next
+- [x] **DONE 2026-12-26 16:42-16:59, 17 min** (version `2b24797c`, output `runs\checks_ab\`; trial estimate 27 min; no concept missing). Rough guess was 3-4 h, the trial replaces it with a measured estimate
+- [ ] Explain the SANITY difference 0.476061. Code reading: the strict script counts prior strokes to `2019-12-31 00:00`, `run_checks_ab.py` to the end of that day. One-line check given to the user
+- [ ] Decide what is next
 
 Limits: B shows associations, not causes. Supply gaps come from purchases (warfarin: 90 days per purchase, assumed).
 

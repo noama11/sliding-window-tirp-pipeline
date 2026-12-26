@@ -1,6 +1,6 @@
 # GUIDE - where we are, and what to run
 
-## >>> NOW: checks A + B are running (started 2026-12-26 16:42) - see "CHECKS A + B" below <<<
+## >>> NOW: checks A + B are done (2026-12-26 16:59), one control line is being checked - see "CHECKS A + B" below <<<
 
 ## The 5 steps of the main experiment: ALL DONE (2026-12-19)
 
@@ -31,7 +31,7 @@ pushd "\\10.100.117.220\Projects$\R10-Headquarters\R10-AF\Noam\prediction_model\
 
 ## CHECKS A + B - one command (`run_checks_ab.py`, in the room and verified 2026-12-26)
 
-**WE ARE HERE:** started 2026-12-26 16:42 with the command below; waiting for the patient counts and the time estimate.
+**WE ARE HERE:** done in 17 min, results in `../paper/RESULTS.md` 4. SANITY showed `0.476061` instead of `0.000000`: explain it before using the numbers.
 
 **What:** A = does the model improve with simple features (labs, BP, drug supply, stroke history), and do
 patterns still add anything on top? B = what differs in the 0-3, 3-6 and 6-12 months before a first stroke?

@@ -29,9 +29,18 @@ pushd "\\10.100.117.220\Projects$\R10-Headquarters\R10-AF\Noam\prediction_model\
 
 ---
 
+## NEXT: stroke label + existing patterns - one command (`run_patterns_existing.py`, NOT yet in the room)
+
+```cmd
+python run_patterns_existing.py --config config_k7y3.yaml
+```
+No mining. Roughly 10-30 min. If it dies, the same command continues. It reuses `runs\checks_ab\`: do not delete it,
+and do not edit `run_checks_ab.py` in the room.
+Results: `..\runs\patterns_existing\RESULTS_LABEL.txt` and `RESULTS_PATTERNS.txt`. Rule and reasons: `../STATUS.md`.
+
 ## CHECKS A + B - one command (`run_checks_ab.py`, in the room and verified 2026-12-26)
 
-**WE ARE HERE:** done in 17 min, results in `../paper/RESULTS.md` 4. SANITY showed `0.476061` instead of `0.000000`: explained (31 December 2019 boundary, fewer than 10 patients), the results stand. Next: choose the next step.
+**WE ARE HERE:** done in 17 min, results in `../paper/RESULTS.md` 4. SANITY showed `0.476061` instead of `0.000000`: explained (31 December 2019 boundary, fewer than 10 patients), the results stand. Next: the section above.
 
 **What:** A = does the model improve with simple features (labs, BP, drug supply, stroke history), and do
 patterns still add anything on top? B = what differs in the 0-3, 3-6 and 6-12 months before a first stroke?

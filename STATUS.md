@@ -53,7 +53,21 @@ decided after the results. Command and reading guide: `exp_single_window_strict_
 - [x] Paste into the room in 8 parts *(done 2026-12-26; room hash `30F7EF268F4A` differs from the host by blank lines or trailing spaces only: the content check gives 797 non-blank lines and all 16 block codes equal to the host. First `Get-FileHash` failed for lack of a UNC path)*
 - [x] **DONE 2026-12-26 16:42-16:59, 17 min** (version `2b24797c`, output `runs\checks_ab\`; trial estimate 27 min; no concept missing). Rough guess was 3-4 h, the trial replaces it with a measured estimate
 - [x] SANITY difference 0.476061 explained *(room, 2026-12-26)*: the strict script counts prior strokes to `2019-12-31 00:00`, `run_checks_ab.py` to the end of that day. Patients whose prior stroke changed: 1-9, largest difference 0.476; all others at most 0.038, median 0.0012; AUC 0.7615 -> 0.7617
-- [ ] Decide what is next
+- [x] Next step decided 2026-12-26 (below)
+
+### TODO - stroke label + the patterns we already have, `run_patterns_existing.py` (built + host-tested 2026-12-26)
+
+User's decision: only KarmaLego/Mediator patterns, no hand-picked sequences, start with what is already mined,
+discuss any mining change first.
+
+- **Part 1:** are the 2020-22 strokes new or an old stroke coded again, and does the gain of the simple features survive a stricter label?
+- **Part 2:** recent patterns (`results\2018-2020_ALL_patterns`, observes 2018-2019) and their change since 2016-2017 (`2016-2018_ALL`), instead of 7-year counts.
+- **Rule fixed before the run:** patterns help only if model 7 (static + simple + recent + change) beats model 5 (static + simple) in patients without an earlier stroke: 95% CI above 0, better in at least 4 of 5 folds. The rest is descriptive.
+- Limit: these are still overlap patterns (`maxGap = 0`); "A before B" needs new mining and a change to the engine.
+
+- [x] Host test: planted recent patterns found, null bed gives no gain; pattern choice unchanged when validation patients are scrambled; label counts checked by hand-made cases; window reaching 2020 refused; missing matrix stops part 2 only; `kill -9` and rerun gives the same result
+- [ ] Paste into the room (3 parts), CRLF sha256 `397C007711B8`
+- [ ] Run (roughly 10-30 min), read both results, then discuss whether to change the mining
 
 Limits: B shows associations, not causes. Supply gaps come from purchases (warfarin: 90 days per purchase, assumed).
 

@@ -177,6 +177,9 @@ Room steps: its `README.md`.
 | `scripts/fake_miner_cli.py` | **Host only.** Stands in for `run_subset_mining.py` when testing `run_all_steps.py`; can fail or sleep at a tag. |
 | `scripts/run_checks_ab.py` | One command for checks A (static / + simple features / + patterns, dev CV) and B (months before a first stroke). Trial with time estimate first, resumes on rerun, never uses the test patients. |
 | `scripts/make_fixture_ab.py` | **Host only.** Synthetic test bed for `run_checks_ab.py` with planted effects (`--null`: none). |
+| `scripts/run_patterns_existing.py` | One command: stroke-label check, then recent (2018-2019) and changing patterns from the ALREADY mined 2-year ALL matrices, against 7-year patterns and simple features. No mining. Needs a finished `run_checks_ab.py`. |
+| `scripts/make_fixture_recent.py` | **Host only.** Adds synthetic 2-year ALL matrices to a `make_fixture_ab.py` test bed. |
+| `runs/patterns_existing/` | Room-only, written by `run_patterns_existing.py`: `RESULTS_LABEL.txt`, `RESULTS_PATTERNS.txt`, `recent_patterns.csv`, `progress.log`; `oof_patterns.csv` and `state/` hold patient rows - DO NOT OPEN. |
 | `runs/checks_ab/` | Room-only, written by `run_checks_ab.py`: `RESULTS_A.txt`, `RESULTS_B.txt`, `B_signals.csv`, `ESTIMATE.txt`, `coverage.csv`, `progress.log`; `oof_A.csv`, `state/`, `raw_*/` hold patient rows - DO NOT OPEN. |
 | `runs/<name>/` | Room-only, written by `run_all_steps.py`: `config_used.yaml`, `state/`, `logs/`, `splits/`, `progress.log`. |
 | `mining/` | Room-only: ALL matrix, `splits_2013-2020_y3/` (6 patient lists), 12 per-fold YES/NO legs. |

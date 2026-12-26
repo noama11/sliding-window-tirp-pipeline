@@ -102,7 +102,7 @@ set to `data_full`. Put your `raw_events.csv` in a `data_full/` folder next to
 a fresh `git clone`), the runner automatically falls back to the bundled 20-patient
 sample in `data/` and says so — so the repo always runs out-of-the-box for a demo.
 
-> The `data/` folder holds a committed 20-patient **sample** (8 stroke, 12
+> The `data/` folder holds a committed 20-patient **synthetic sample** (8 stroke, 12
 > non-stroke) — enough to see YES/NO windows work, not a real cohort.
 
 If your study uses a different project / knowledge base, update

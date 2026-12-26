@@ -5,8 +5,7 @@ static clinical features with temporal patterns (TIRPs), which are mined from pa
 histories with Mediator and KarmaLego.
 
 All code runs in an air-gapped research room. It is written on a laptop and carried
-into the room by pasting. **No patient data is in this repository.** The repository is private,
-because some files contain internal research-room paths.
+into the room by pasting. **No patient data is in this repository**; the 20-patient sample is synthetic.
 
 ## Start here
 

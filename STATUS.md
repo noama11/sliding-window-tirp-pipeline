@@ -3,7 +3,7 @@
 **Read this first.** Living state file for the whole effort. Update it at the end
 of any session that changes state — see [Update protocol](#update-protocol).
 
-Last updated: **2026-12-25** (mortality variant built, see the TODO below)
+Last updated: **2026-12-26** (`k7y3_rerun` running in the room since 13:06)
 Phase: **TWO DESIGNS.** (1) The cutoff design: static-only **0.7483**,
 +patterns **0.7547**, CHA2DS2-VASc **0.7010** — the static model carries 88% of
 the lift, the 50 TIRPs add **+0.0064, 95% CI [+0.0033, +0.0096]** (§5h run C, §5i run A; CI 2026-12-19).
@@ -19,7 +19,7 @@ Everything lives in ONE folder: `exp_single_window_strict_k7y3/`
 ### ORDER of the next room runs (agreed 2026-12-25)
 
 1. ~~**Run B**~~ — **DONE 2026-12-25: test AUC 0.7539** (§1 item 2). Compared: patterns help either way, normalisation adds nothing proven.
-2. **<- NEXT: Stroke check `k7y3_rerun`** — first use of `run_all_steps.py`, ~3 h, expect 0.7639 / 0.7621 / +0.0018.
+2. **<- RUNNING since 2026-12-26 13:06: Stroke check `k7y3_rerun`** — first use of `run_all_steps.py`, ~3 h, expect 0.7639 / 0.7621 / +0.0018.
 3. **Mortality `death_k7y3`** — `config_death.yaml`, ~17 h (TODO below).
 
 ### TODO — single-window STRICT experiment (room)
@@ -121,7 +121,7 @@ contains +0.0064 — the two results do not contradict each other; the strict te
 
 *Original plan, kept for the record:*
 
-`compare_runs.py` is built and rehearsed on the host but **not yet pasted into the
+`compare_runs.py` was built and rehearsed on the host but at that time **not yet pasted into the
 room**. It reads `test_predictions.csv` from the finished run directories; no model
 retrains.
 
@@ -1288,7 +1288,7 @@ Host side (this repo):
 | `try-tirp-prediction/patch_cohort.py` | the §3a fix — APPLIED in the room 2026-08-29, result §5g |
 | `try-tirp-prediction/p3_denominator.py` | real P3 denominator — validated, result §5g            |
 | `try-tirp-prediction/patch_p3.py` | `--p3-event-counts` + K_smooth guard — APPLIED             |
-| `try-tirp-prediction/compare_runs.py` | paired bootstrap, patient-clustered — **not yet in the room** |
+| `try-tirp-prediction/compare_runs.py` | paired bootstrap, patient-clustered — in the room, used 2026-12-19 and 2026-12-25 |
 | `try-tirp-prediction/try-single-window/` | the SINGLE-WINDOW experiment (§5j) — built + host-verified, **not yet in the room** |
 | `try-tirp-prediction/_drop/`      | transfer generator — `python make_drop_pred.py`                |
 | `stroke_static_baseline/`         | fixed static core; owns `make_baseline_inputs.py`              |

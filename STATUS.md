@@ -20,7 +20,22 @@ Everything lives in ONE folder: `exp_single_window_strict_k7y3/`
 
 1. ~~**Run B**~~ — **DONE 2026-12-25: test AUC 0.7539** (§1 item 2). Compared: patterns help either way, normalisation adds nothing proven.
 2. ~~**Stroke check `k7y3_rerun`**~~ — **DONE 2026-12-26: 0.7639 / 0.7621 / +0.0018 [−0.0030, +0.0065], exactly the manual result.** `run_all_steps.py` works in the room.
-3. **<- NEXT: Mortality `death_k7y3`** — `config_death.yaml`, ~17 h (TODO below).
+3. **<- NEXT: checks A + B, `run_checks_ab.py`** (TODO below, agreed 2026-12-26).
+4. **Mortality `death_k7y3`** (after A + B) — `config_death.yaml`, ~17 h (TODO below).
+
+### TODO — checks A + B, `run_checks_ab.py` (built + host-tested 2026-12-26)
+
+Agreed 2026-12-26: these two checks come before anything else (mortality waits); the paper's claim is
+decided after the results. Command and reading guide: `exp_single_window_strict_k7y3/GUIDE.md`.
+
+- [x] Built `scripts/run_checks_ab.py` (880 lines, CRLF sha256 `19E52494510C`), reusing the strict script by import
+- [x] Host test, Python 3.9 / xgboost 1.5.1, 6,000 synthetic patients, 4.7M raw rows: planted effects found (simple features, patterns, 3 TIMING signals) and none on the null bed; static model equals the earlier strict run (largest difference 0.000000) and the same patterns are chosen per fold; `kill -9` and rerun resumes; scrambling all test patients and all events from 2020 on leaves both results identical; wrong patient list, foreign patient in a leg and missing leg all stop it. Also runs on pandas 2.2.3 / xgboost 2.0.3. Not covered: Windows, the share, full-size RAM and run time
+- [x] Fixed during testing: a signal that no control has (infinite OR) was dropped; B took all early deaths but 70% of survivors (now 70% of both)
+- [ ] Paste into the room (8 parts), check the hash
+- [ ] Run it. Rough guess 3-4 h, the trial replaces it with a measured estimate
+- [ ] Read A and B, decide what is next
+
+Limits: B shows associations, not causes. Supply gaps come from purchases (warfarin: 90 days per purchase, assumed).
 
 ### TODO — single-window STRICT experiment (room)
 

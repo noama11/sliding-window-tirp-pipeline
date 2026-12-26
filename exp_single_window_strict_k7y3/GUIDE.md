@@ -27,6 +27,25 @@ pushd "\\10.100.117.220\Projects$\R10-Headquarters\R10-AF\Noam\prediction_model\
 
 ---
 
+## CHECKS A + B - one command (`run_checks_ab.py`, built 2026-12-26, NOT yet in the room)
+
+**What:** A = does the model improve with simple features (labs, BP, drug supply, stroke history), and do
+patterns still add anything on top? B = what differs in the 0-3, 3-6 and 6-12 months before a first stroke?
+Development patients only; the test set stays closed. No mining.
+
+**Command** (from `scripts\`, in a window you keep open):
+```cmd
+python run_checks_ab.py --config config_k7y3.yaml
+```
+- It first runs a short trial and prints the run time estimate, then continues. It stops by itself if
+  the estimate is over 8 hours (`--max-hours`). `--trial-only` stops after the estimate.
+- **If it died:** the same command continues where it was.
+- Results: `..\runs\checks_ab\RESULTS_A.txt` and `RESULTS_B.txt`, each saved as soon as its check ends.
+- Progress (second window): `powershell -Command "Get-Content ..\runs\checks_ab\progress.log -Tail 15"`
+- First thing to read in `RESULTS_A.txt`: SANITY must say `YES`, `0.000000`, `YES`. If not, stop.
+
+---
+
 ## ONE COMMAND - all 5 steps (`run_all_steps.py`, in the room since 2026-12-26)
 
 **WE ARE HERE:** run B and the A/B/C compare are done (`../STATUS.md` §1 item 2). `run_all_steps.py` is in the room, and `config_k7y3.yaml` too, both verified, dry run passed (2026-12-26). `k7y3_rerun` is done and gave exactly the manual result (0.7639 / 0.7621 / +0.0018). Next: mortality, starting with the death-count check (`../STATUS.md`, TODO MORTALITY).

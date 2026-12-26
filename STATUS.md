@@ -1253,8 +1253,9 @@ CONFIRMED`, and `the dead FLATTEN the true age gradient by 77%`.
    repair. Run this **before** the §3a cohort fix, for the same reason `audit.py`
    ran before it: do not build on an unexplained gradient.
 
-Also open: **is this export already AF-only?** The domain is `AF_KL_Stroke` but
-nothing in the code enforces an AF diagnosis. Unverified.
+~~Also open: is this export already AF-only?~~ **CLOSED 2026-12-26: the user reports the
+AF cohort is already verified.** How and when it was checked is not recorded here; nothing
+in the code itself enforces an AF diagnosis.
 
 ## 7c. Other open items
 

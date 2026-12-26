@@ -64,7 +64,7 @@ How to use it: `exp_single_window_strict_k7y3/GUIDE.md`, section "ONE COMMAND".
 - [x] 2026-12-25: re-tested in a Linux cloud container (Python 3.9, xgboost 2.0.3 - the room has 1.5.1 - synthetic data): all fake-miner scenarios, plus the **real** miner end to end (600 patients, stroke and mortality). Killed at the start of ALL / of a fold / in the Mediator, then resumed: all 13 `results.csv` identical to an uninterrupted run. Not covered: Windows, the share, full-size RAM and run time
 - [x] Paste `run_all_steps.py` into the room in 3 parts *(done 2026-12-26; content check ignoring blank lines and trailing spaces: `295 d408033121f3` = host. Its `Get-FileHash` may differ from `460B005F04DB` by blank lines)*
 - [x] Make `config_k7y3.yaml` in the room *(done 2026-12-26: copy of `config_single.yaml` + `run_all:`; parsed content = host, `k7y3_rerun 7 7a6b703166a2`)*
-- [ ] `python run_all_steps.py --config config_k7y3.yaml --dry-run`
+- [x] `python run_all_steps.py --config config_k7y3.yaml --dry-run` *(2026-12-26 13:02: checks passed)*
 - [ ] Acceptance run (name `k7y3_rerun`): steps 1 and 3 must SKIP (found on disk), 2/4a/4b/5 rerun (~3 h); expect 0.7639 / 0.7621 / +0.0018
 
 ### TODO — MORTALITY, same STRICT design (built + host-tested 2026-12-25)

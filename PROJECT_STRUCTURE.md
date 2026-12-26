@@ -139,7 +139,7 @@ of them.
 | `output/run_B_rawcounts/` | Run B results — static + raw pattern counts. *(done 2026-12-25, test AUC 0.7539)* |
 | `config_B.yaml` | Room-only. `config.yaml` with `rate_normalize: false`, for run B. |
 | `run_B.log` | Room-only. Log of run B. |
-| `compare_ABC.log`, `compare_ABC_baseB.log` | Room-only. `compare_runs.py` on runs A/B/C, baseline A and baseline B. *(not yet run)* |
+| `compare_ABC.log`, `compare_ABC_baseB.log` | Room-only. `compare_runs.py` on runs A/B/C, baseline A and baseline B. *(done 2026-12-25)* |
 
 Each run directory holds `RESULTS.txt` (the summary), `test_predictions.csv` (per-row
 predictions, read by `compare_runs.py`), `shap_features.csv`, `cv_metrics.csv` and

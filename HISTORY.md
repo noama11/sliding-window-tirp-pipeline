@@ -316,6 +316,11 @@ NOAC    patients with NO record at all: 2,327 of 5,000 (46.5%) -> all coded On_T
 
 ## D. Session history
 
+**2026-12-25 — cutoff design finished: run B and the A/B/C compare.** Raw counts
+0.7539, +0.0056 [+0.0027, +0.0086] over static. Normalised vs raw: +0.0009
+[−0.0004, +0.0022], no proven effect. The pattern gain is real but small in the
+cutoff design, and does not come from the normalisation.
+
 **2026-12-25 — resume bug in `run_all_steps.py` found and fixed.** Repeated the
 host test in a cloud container and added the real miner on synthetic labs, which
 `fake_miner_cli.py` cannot replace: it has no shared workspace. A fold killed

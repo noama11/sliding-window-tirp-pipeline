@@ -18,8 +18,8 @@ Everything lives in ONE folder: `exp_single_window_strict_k7y3/`
 
 ### ORDER of the next room runs (agreed 2026-12-25)
 
-1. ~~**Run B**~~ — **DONE 2026-12-25: test AUC 0.7539** (§1 item 2). Left: the A/B/C compare with CIs, minutes.
-2. **Stroke check `k7y3_rerun`** — first use of `run_all_steps.py`, ~3 h, expect 0.7639 / 0.7621 / +0.0018.
+1. ~~**Run B**~~ — **DONE 2026-12-25: test AUC 0.7539** (§1 item 2). Compared: patterns help either way, normalisation adds nothing proven.
+2. **<- NEXT: Stroke check `k7y3_rerun`** — first use of `run_all_steps.py`, ~3 h, expect 0.7639 / 0.7621 / +0.0018.
 3. **Mortality `death_k7y3`** — `config_death.yaml`, ~17 h (TODO below).
 
 ### TODO — single-window STRICT experiment (room)
@@ -89,7 +89,7 @@ Two things are not config-only, both handled:
 - [ ] `python run_all_steps.py --config config_death.yaml --dry-run`
 - [ ] Full run, name `death_k7y3` (~4.5 + 0.5 + 9 + 3 h ≈ 17 h); `--stop-after 2` first if the death counts look doubtful
 
-Still open, cutoff design: CI done 2026-12-19 (+0.0064 [+0.0033, +0.0096]); run B done 2026-12-25, 0.7539; compare A/B/C is next (§1).
+Still open, cutoff design: CI done 2026-12-19 (+0.0064 [+0.0033, +0.0096]); run B done 2026-12-25, 0.7539; A/B/C compared (§1): B − A +0.0056 [+0.0027, +0.0086], C − B +0.0009 [−0.0004, +0.0022]. Cutoff design runs complete.
 
 ---
 
@@ -107,7 +107,7 @@ Still open, cutoff design: CI done 2026-12-19 (+0.0064 [+0.0033, +0.0096]); run 
 | `--no-patterns` control      | **done** — run A, 0.7483 (§5i)                  |
 | Single-window STRICT design  | **DONE 2026-12-19** — +0.0018 AUC from patterns, 95% CI [−0.0030, +0.0065], p=0.48: **null result** (§5k) |
 
-**Cutoff design: CI done 2026-12-19 (+0.0064 is real). Run B done 2026-12-25 (0.7539). Left: compare A/B/C.**
+**Cutoff design: CI done 2026-12-19 (+0.0064 is real). Run B done 2026-12-25 (0.7539). A/B/C compared. No cutoff run left.**
 
 ### ~~1. Put a confidence interval on +0.0064~~ — **DONE 2026-12-19**
 
@@ -139,13 +139,17 @@ and halve the interval. Full reasoning in §5i.
 outcomes are written up in advance in §5i so neither can be rationalised after the
 fact.
 
-### 2. Run B — static + raw pattern counts — **DONE 2026-12-25; compare A/B/C <- NEXT**
+### 2. Run B — static + raw pattern counts — **DONE 2026-12-25, compared with A and C**
 
 **Result (`pipline3\try-tirp-prediction\run_B.log`, `output\run_B_rawcounts\`):**
 test AUC **0.7539**, CV val 0.7529 ± 0.0041 (folds 0.7550 / 0.7556 / 0.7567 / 0.7472 /
 0.7501), Brier 0.1905, CHA2DS2-VASc 0.7010. Same rows as A and C: train 261,454 / 55,377
 patients, test 65,163 / 13,841 patients, 2,661 positive. 17 static + 50 pattern features.
-B − A = +0.0056, B − C = −0.0008: **point differences, no CI yet.** Pattern SHAP 0.296 of
+**Compare (`compare_ABC.log`, `compare_ABC_baseB.log`, the two commands below):**
+B − A = **+0.0056, 95% CI [+0.0027, +0.0086]**; C − A = +0.0064 [+0.0033, +0.0096];
+C − B = **+0.0009 [−0.0004, +0.0022], CI includes 0**. So raw counts already give a real
+gain, the gain survives dividing by the event count (not explained by event volume
+alone), and P3 normalisation itself has no proven effect. Pattern SHAP 0.296 of
 1.392 (21%; run C 23%). In the room's `config_B.yaml` the setting is on line 64, not 70.
 
 **Seen in the log:** the room has **xgboost 1.5.1**, which warns that
@@ -186,7 +190,7 @@ same window* — utilisation, not physiology. That is the confound P3 divides ou
 | CHA2DS2-VASc | model-free | 0.7010 | −0.0473 |
 | **A** static only | 17 | **0.7483** | — |
 | **C** + P3-normalised TIRPs | 67 | **0.7547** | **+0.0064** [+0.0033, +0.0096], p=0.0005 |
-| **B** + raw pattern counts | 67 | **0.7539** | +0.0056, CI not computed yet |
+| **B** + raw pattern counts | 67 | **0.7539** | **+0.0056** [+0.0027, +0.0086] |
 
 ---
 

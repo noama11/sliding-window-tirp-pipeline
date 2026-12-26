@@ -316,6 +316,10 @@ NOAC    patients with NO record at all: 2,327 of 5,000 (46.5%) -> all coded On_T
 
 ## D. Session history
 
+**2026-12-26 — `run_all_steps.py` accepted in the room.** `k7y3_rerun` reproduced
+the manual STRICT run (0.7639 / 0.7621 / +0.0018 [−0.0030, +0.0065]) in 1 h 52 min,
+reusing the mining. Patient lists hash-identical, so no fold was mined again.
+
 **2026-12-25 — cutoff design finished: run B and the A/B/C compare.** Raw counts
 0.7539, +0.0056 [+0.0027, +0.0086] over static. Normalised vs raw: +0.0009
 [−0.0004, +0.0022], no proven effect. The pattern gain is real but small in the

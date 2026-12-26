@@ -3,7 +3,7 @@
 **Read this first.** Living state file for the whole effort. Update it at the end
 of any session that changes state — see [Update protocol](#update-protocol).
 
-Last updated: **2026-12-26** (`k7y3_rerun` running in the room since 13:06)
+Last updated: **2026-12-26** (`k7y3_rerun` reproduced the STRICT result; mortality is next)
 Phase: **TWO DESIGNS.** (1) The cutoff design: static-only **0.7483**,
 +patterns **0.7547**, CHA2DS2-VASc **0.7010** — the static model carries 88% of
 the lift, the 50 TIRPs add **+0.0064, 95% CI [+0.0033, +0.0096]** (§5h run C, §5i run A; CI 2026-12-19).
@@ -19,8 +19,8 @@ Everything lives in ONE folder: `exp_single_window_strict_k7y3/`
 ### ORDER of the next room runs (agreed 2026-12-25)
 
 1. ~~**Run B**~~ — **DONE 2026-12-25: test AUC 0.7539** (§1 item 2). Compared: patterns help either way, normalisation adds nothing proven.
-2. **<- RUNNING since 2026-12-26 13:06: Stroke check `k7y3_rerun`** — first use of `run_all_steps.py`, ~3 h, expect 0.7639 / 0.7621 / +0.0018.
-3. **Mortality `death_k7y3`** — `config_death.yaml`, ~17 h (TODO below).
+2. ~~**Stroke check `k7y3_rerun`**~~ — **DONE 2026-12-26: 0.7639 / 0.7621 / +0.0018 [−0.0030, +0.0065], exactly the manual result.** `run_all_steps.py` works in the room.
+3. **<- NEXT: Mortality `death_k7y3`** — `config_death.yaml`, ~17 h (TODO below).
 
 ### TODO — single-window STRICT experiment (room)
 
@@ -65,7 +65,7 @@ How to use it: `exp_single_window_strict_k7y3/GUIDE.md`, section "ONE COMMAND".
 - [x] Paste `run_all_steps.py` into the room in 3 parts *(done 2026-12-26; content check ignoring blank lines and trailing spaces: `295 d408033121f3` = host. Its `Get-FileHash` may differ from `460B005F04DB` by blank lines)*
 - [x] Make `config_k7y3.yaml` in the room *(done 2026-12-26: copy of `config_single.yaml` + `run_all:`; parsed content = host, `k7y3_rerun 7 7a6b703166a2`)*
 - [x] `python run_all_steps.py --config config_k7y3.yaml --dry-run` *(2026-12-26 13:02: checks passed)*
-- [ ] **RUNNING since 2026-12-26 13:06** (all 12 YES/NO manifests present, `1_all` skipped as expected). Acceptance run (name `k7y3_rerun`): steps 1 and 3 must SKIP (found on disk), 2/4a/4b/5 rerun (~3 h); expect 0.7639 / 0.7621 / +0.0018
+- [x] **DONE 2026-12-26 13:06–14:57 (1 h 52 min): 0.7639 / 0.7621 / +0.0018, 95% CI [−0.0030, +0.0065], identical to §5k at the printed precision.** Splits 11 min (54,246 patients, 4,076 positive; same lists: all 6 tags SKIP), 4a 89 min, 4b 11 min, compare 1 min. `runs\k7y3_rerun\`, `output\k7y3_rerun\`, `output\k7y3_rerun_static\` (all 12 YES/NO manifests present, `1_all` skipped as expected). Acceptance run (name `k7y3_rerun`): steps 1 and 3 must SKIP (found on disk), 2/4a/4b/5 rerun (~3 h); expect 0.7639 / 0.7621 / +0.0018
 
 ### TODO — MORTALITY, same STRICT design (built + host-tested 2026-12-25)
 

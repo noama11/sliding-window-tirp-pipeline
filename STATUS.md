@@ -32,7 +32,7 @@ decided after the results. Command and reading guide: `exp_single_window_strict_
 - [x] Host test, Python 3.9 / xgboost 1.5.1, 6,000 synthetic patients, 4.7M raw rows: planted effects found (simple features, patterns, 3 TIMING signals) and none on the null bed; static model equals the earlier strict run (largest difference 0.000000) and the same patterns are chosen per fold; `kill -9` and rerun resumes; scrambling all test patients and all events from 2020 on leaves both results identical; wrong patient list, foreign patient in a leg and missing leg all stop it. Also runs on pandas 2.2.3 / xgboost 2.0.3. Not covered: Windows, the share, full-size RAM and run time
 - [x] Fixed during testing: a signal that no control has (infinite OR) was dropped; B took all early deaths but 70% of survivors (now 70% of both)
 - [x] Paste into the room in 8 parts *(done 2026-12-26; room hash `30F7EF268F4A` differs from the host by blank lines or trailing spaces only: the content check gives 797 non-blank lines and all 16 block codes equal to the host. First `Get-FileHash` failed for lack of a UNC path)*
-- [ ] Run it. Rough guess 3-4 h, the trial replaces it with a measured estimate
+- [ ] **RUNNING since 2026-12-26 16:42** (version `2b24797c`, output `runs\checks_ab\`; all input files, legs and patient lists found). Rough guess 3-4 h, the trial replaces it with a measured estimate
 - [ ] Read A and B, decide what is next
 
 Limits: B shows associations, not causes. Supply gaps come from purchases (warfarin: 90 days per purchase, assumed).

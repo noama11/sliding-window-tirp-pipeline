@@ -3,7 +3,7 @@
 **Read this first.** Living state file for the whole effort. Update it at the end
 of any session that changes state — see [Update protocol](#update-protocol).
 
-Last updated: **2026-12-26** (`k7y3_rerun` reproduced the STRICT result; mortality is next)
+Last updated: **2026-12-26** (checks A + B are RUNNING in the room; mortality comes after them)
 Phase: **TWO DESIGNS.** (1) The cutoff design: static-only **0.7483**,
 +patterns **0.7547**, CHA2DS2-VASc **0.7010** — the static model carries 88% of
 the lift, the 50 TIRPs add **+0.0064, 95% CI [+0.0033, +0.0096]** (§5h run C, §5i run A; CI 2026-12-19).
@@ -15,6 +15,25 @@ static 0.7621, +patterns 0.7639, delta **+0.0018, 95% CI [−0.0030, +0.0065] �
 (leak found 2026-11-21; that folder is kept but must not be used for results).
 Everything lives in ONE folder: `exp_single_window_strict_k7y3/`
 (room: `pipline3\exp_single_window_strict_k7y3\`), README there has the steps.
+
+### NOW (2026-12-26): checks A + B, one script
+
+| | |
+|---|---|
+| **Question A** | Do simple features (labs, BP, drug supply, stroke history) improve the static model, and do the patterns still add anything on top? |
+| **Question B** | What is different 0-3, 3-6 and 6-12 months before a first stroke, compared with matched patients? |
+| **Script** | `exp_single_window_strict_k7y3/scripts/run_checks_ab.py` (new); `make_fixture_ab.py` (new, host only, synthetic test data) |
+| **Status** | Tested on synthetic data, pasted and verified in the room, started 2026-12-26 16:42. **No real results yet** |
+| **How to run / resume / read** | `exp_single_window_strict_k7y3/GUIDE.md`, section "CHECKS A + B" |
+| **Rules** | Development patients only, test set stays closed. No new mining |
+
+**Plan after the results** (the paper's claim is decided then, not before):
+- Simple features help, patterns do not -> improve the simple model, stop mining.
+- Patterns still help on top -> plan one clean confirmation.
+- B shows a TIMING signal -> build features about recent change and order of events.
+- Nothing helps -> the static model is the paper.
+
+Left out for now: new K/Y windows, tuning, "A then B" patterns, more mining. Mortality waits.
 
 ### ORDER of the next room runs (agreed 2026-12-25)
 

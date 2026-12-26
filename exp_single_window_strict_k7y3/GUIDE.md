@@ -1,6 +1,8 @@
 # GUIDE - where we are, and what to run
 
-## >>> ALL 5 STEPS DONE (2026-12-19) <<<
+## >>> NOW: checks A + B are running (started 2026-12-26 16:42) - see "CHECKS A + B" below <<<
+
+## The 5 steps of the main experiment: ALL DONE (2026-12-19)
 
 | Step | What | Status |
 |---|---|---|
@@ -50,7 +52,7 @@ python run_checks_ab.py --config config_k7y3.yaml
 
 ## ONE COMMAND - all 5 steps (`run_all_steps.py`, in the room since 2026-12-26)
 
-**WE ARE HERE:** run B and the A/B/C compare are done (`../STATUS.md` §1 item 2). `run_all_steps.py` is in the room, and `config_k7y3.yaml` too, both verified, dry run passed (2026-12-26). `k7y3_rerun` is done and gave exactly the manual result (0.7639 / 0.7621 / +0.0018). Next: mortality, starting with the death-count check (`../STATUS.md`, TODO MORTALITY).
+**Status of this driver:** run B and the A/B/C compare are done (`../STATUS.md` §1 item 2). `run_all_steps.py` is in the room, and `config_k7y3.yaml` too, both verified, dry run passed (2026-12-26). `k7y3_rerun` is done and gave exactly the manual result (0.7639 / 0.7621 / +0.0018). After checks A + B: mortality, starting with the death-count check (`../STATUS.md`, TODO MORTALITY).
 
 **Command** (from `scripts\`, in a window you keep open):
 ```cmd

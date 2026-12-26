@@ -10,6 +10,7 @@
 
 - **Short and clear answers:** what happened (1 line), one command, what to expect. Details only on request.
 - **After EVERY room step the user reports, update the docs and commit, unasked:** `STATUS.md` (TODO + §1 + run section: commands, logs, numbers, files, failures and fixes), the experiment's `GUIDE.md` ("WE ARE HERE"), `HISTORY.md` §D when a phase ends, `PROJECT_STRUCTURE.md` for any new host or room file.
+- **Everything for the paper goes to `paper/`, unasked:** save each result the user sends in `paper/inbox/`, copy its numbers to `paper/RESULTS.md` or `METHODS.md`, update the checklist in `paper/README.md`. Group numbers only: no patient rows or IDs, no groups under 10 people.
 - **One script, one command:** every analysis is a single end-to-end script that saves each result as it finishes and resumes when the same command is run again.
 - Put every room command block on the clipboard (`Set-Clipboard`).
 - These docs are the only record of the room. Claude never sees it directly, so if the room disagrees with them, the room wins: fix the docs.

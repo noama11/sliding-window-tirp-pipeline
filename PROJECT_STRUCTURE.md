@@ -31,7 +31,7 @@ Code travels host → room by **paste only**. Data never leaves the room.
 ## 1. Root — `research room/`
 
 **Git:** `research room/` is the repo root — `github.com/noama11/sliding-window-tirp-pipeline`,
-branch `master`, **private** (some files hold the room's server address). The root `.gitignore` keeps out `archive/` (except its README),
+branch `master`, public as of 2026-12-26 (some files hold the room's server address). The root `.gitignore` keeps out `archive/` (except its README),
 `personal.md`, `STATUS.md.bak`, generated `_drop/out/` bundles and every
 room-only `data/`, `input/`, `output/`, `mining/` folder. Data never enters git.
 
@@ -42,6 +42,10 @@ room-only `data/`, `input/`, `output/`, `mining/` folder. Data never enters git.
 | `STATUS.md` | **Read first.** Current phase, the next command to run, every measured number, open caveats. |
 | `HISTORY.md` | The trail behind `STATUS.md` — superseded result sections and one dated paragraph per session. |
 | `PROJECT_STRUCTURE.md` | This file. |
+| `paper/README.md` | **Paper material starts here**: how the folder works, and what we have or still miss. |
+| `paper/RESULTS.md` | Every result to quote, with its source, and a log of what arrived when. |
+| `paper/METHODS.md` | Data, patient numbers, design, model, statistics, software, limitations. |
+| `paper/inbox/` | Everything from the room as received (screenshots, text). Group numbers only. |
 | `CLAUDE.md` | Short instructions Claude Code loads automatically in every session. |
 | `REMOTE_DESKTOP.md` | How Claude controls the research room by screen: screenshot loop, folder map, navigation, safety rules. |
 | `RESEARCH_ROOM.md` | The original deployment options write-up; **partly superseded**, carries a banner pointing at `STATUS.md`. |

@@ -27,7 +27,9 @@ pushd "\\10.100.117.220\Projects$\R10-Headquarters\R10-AF\Noam\prediction_model\
 
 ---
 
-## CHECKS A + B - one command (`run_checks_ab.py`, built 2026-12-26, NOT yet in the room)
+## CHECKS A + B - one command (`run_checks_ab.py`, in the room and verified 2026-12-26)
+
+**WE ARE HERE:** script pasted and checked; next is the command below, then send Claude the patient counts and the time estimate.
 
 **What:** A = does the model improve with simple features (labs, BP, drug supply, stroke history), and do
 patterns still add anything on top? B = what differs in the 0-3, 3-6 and 6-12 months before a first stroke?

@@ -843,9 +843,9 @@ Consistent sign across two estimates. Not proof — CV val is optimistic (§6 it
 ### Still outstanding
 
 1. **Run B** — static + raw pattern counts, `rate_normalize: false`. Separates
-   "the patterns help" from "P3 normalisation helps". Not yet run.
-2. **`compare_runs.py`** — not yet pasted into the room, not yet run. **Until it
-   is, +0.0064 must not be described as an improvement.**
+   "the patterns help" from "P3 normalisation helps". **DONE 2026-12-25: 0.7539 (§1).**
+2. **`compare_runs.py`** — **DONE 2026-12-19 and 2026-12-25 (§1):** +0.0064 has a CI
+   that excludes 0, so it can be described as an improvement.
 
 ## 5j. Single-window design (2026-09-12) — BUILT AND HOST-VERIFIED, needs mining
 

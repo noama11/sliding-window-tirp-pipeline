@@ -65,7 +65,7 @@ How to use it: `exp_single_window_strict_k7y3/GUIDE.md`, section "ONE COMMAND".
 - [x] Paste `run_all_steps.py` into the room in 3 parts *(done 2026-12-26; content check ignoring blank lines and trailing spaces: `295 d408033121f3` = host. Its `Get-FileHash` may differ from `460B005F04DB` by blank lines)*
 - [x] Make `config_k7y3.yaml` in the room *(done 2026-12-26: copy of `config_single.yaml` + `run_all:`; parsed content = host, `k7y3_rerun 7 7a6b703166a2`)*
 - [x] `python run_all_steps.py --config config_k7y3.yaml --dry-run` *(2026-12-26 13:02: checks passed)*
-- [ ] Acceptance run (name `k7y3_rerun`): steps 1 and 3 must SKIP (found on disk), 2/4a/4b/5 rerun (~3 h); expect 0.7639 / 0.7621 / +0.0018
+- [ ] **RUNNING since 2026-12-26 13:06** (all 12 YES/NO manifests present, `1_all` skipped as expected). Acceptance run (name `k7y3_rerun`): steps 1 and 3 must SKIP (found on disk), 2/4a/4b/5 rerun (~3 h); expect 0.7639 / 0.7621 / +0.0018
 
 ### TODO — MORTALITY, same STRICT design (built + host-tested 2026-12-25)
 

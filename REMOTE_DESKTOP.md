@@ -85,7 +85,7 @@ prediction_model\
 | Files, newest first | `dir /o-d`                                |
 | Into a folder / up  | `cd scripts` / `cd ..`                    |
 | Is Python running   | `tasklist /fi "imagename eq python.exe"`  |
-| File checksum       | `powershell -Command "Get-FileHash FILE"` |
+| File checksum       | `powershell -Command "Get-FileHash '\\10.100.117.220\Projects$\...\FILE'"` (full UNC path: PowerShell starts in `C:\`, a bare name is not found) |
 
 Navigate with CMD, not Explorer: text is easier to read than icons, and a double-click can open a data file.
 Do not run `dir /s` or `tree` on `workspace` or `mining`.
